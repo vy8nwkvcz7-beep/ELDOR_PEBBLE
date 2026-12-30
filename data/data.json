@@ -2130,10 +2130,10 @@
     "inventory": []
   },
   "combat_chances_percent": {
-    "monster_block": 4,
-    "monster_dodge": 4,
-    "player_block": 9,
-    "player_dodge": 9
+    "monster_block": 2,
+    "monster_dodge": 2,
+    "player_block": 2,
+    "player_dodge": 4
   },
   "successful_block_damage": 0,
   "model_rules": {
