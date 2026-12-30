@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 enum { BRONZE_PER_SILVER=100, BRONZE_PER_GOLD=10000, START_LEVEL=1, START_HP=100, START_DAMAGE=10, START_CASH_BRONZE=6000,
-       MONSTER_BLOCK_PERCENT=2, MONSTER_DODGE_PERCENT=2, PLAYER_BLOCK_PERCENT=2, PLAYER_DODGE_PERCENT=4 };
+       MONSTER_BLOCK_PERCENT=4, MONSTER_DODGE_PERCENT=4, PLAYER_BLOCK_PERCENT=9, PLAYER_DODGE_PERCENT=9 };
 typedef struct { uint16_t hp, damage; int16_t defense; } MonsterStat;
 typedef struct { uint32_t xp, bronze; bool exact_named_observation; } Reward;
 typedef struct { uint32_t gold; uint8_t silver, bronze; } Coins;

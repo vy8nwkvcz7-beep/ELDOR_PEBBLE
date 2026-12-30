@@ -6,7 +6,7 @@ static void check(unsigned p,unsigned m,const char *name,unsigned x,unsigned b){
 }
 int main(void){
  assert(START_HP==100&&START_CASH_BRONZE==6000);
- assert(MONSTER_BLOCK_PERCENT==2&&MONSTER_DODGE_PERCENT==2&&PLAYER_BLOCK_PERCENT==2&&PLAYER_DODGE_PERCENT==4);
+ assert(MONSTER_BLOCK_PERCENT==4&&MONSTER_DODGE_PERCENT==4&&PLAYER_BLOCK_PERCENT==9&&PLAYER_DODGE_PERCENT==9);
  check(1,1,"Крыса",8,10);check(2,1,"Крыса",8,9);check(3,1,"Крыса",7,8);
  check(1,1,NULL,8,10);check(2,1,NULL,8,9);check(3,1,NULL,7,8);
  check(3,3,"Скелет",12,47);check(3,3,"Зомби",8,10);
