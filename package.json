@@ -1,0 +1,238 @@
+{
+  "name": "eldor-pebble-visual",
+  "version": "0.5.0",
+  "private": true,
+  "keywords": [
+    "pebble-app"
+  ],
+  "author": "Mr. N-Gage",
+  "dependencies": {},
+  "pebble": {
+    "displayName": "Eldor Offline",
+    "uuid": "e5cde3c2-87fe-4ca1-a9d5-aec6bc57d041",
+    "sdkVersion": "3",
+    "enableMultiJS": false,
+    "targetPlatforms": [
+      "emery"
+    ],
+    "watchapp": {
+      "watchface": false
+    },
+    "messageKeys": [],
+    "capabilities": [],
+    "resources": {
+      "media": [
+        {
+          "type": "bitmap",
+          "name": "CITY",
+          "file": "gfx/city.png",
+          "memoryFormat": "8Bit"
+        },
+        {
+          "type": "bitmap",
+          "name": "PILLAR_0",
+          "file": "gfx/pillar0.png",
+          "memoryFormat": "8Bit"
+        },
+        {
+          "type": "bitmap",
+          "name": "PILLAR_1",
+          "file": "gfx/pillar1.png",
+          "memoryFormat": "8Bit"
+        },
+        {
+          "type": "bitmap",
+          "name": "RIVETS",
+          "file": "gfx/rivets.png",
+          "memoryFormat": "8Bit"
+        },
+        {
+          "type": "bitmap",
+          "name": "ORN_24",
+          "file": "gfx/orn24.png",
+          "memoryFormat": "8Bit"
+        },
+        {
+          "type": "bitmap",
+          "name": "ORN_25",
+          "file": "gfx/orn25.png",
+          "memoryFormat": "8Bit"
+        },
+        {
+          "type": "bitmap",
+          "name": "ORN_26",
+          "file": "gfx/orn26.png",
+          "memoryFormat": "8Bit"
+        },
+        {
+          "type": "bitmap",
+          "name": "ORN_27",
+          "file": "gfx/orn27.png",
+          "memoryFormat": "8Bit"
+        },
+        {
+          "type": "bitmap",
+          "name": "ORN_28",
+          "file": "gfx/orn28.png",
+          "memoryFormat": "8Bit"
+        },
+        {
+          "type": "bitmap",
+          "name": "ORN_29",
+          "file": "gfx/orn29.png",
+          "memoryFormat": "8Bit"
+        },
+        {
+          "type": "bitmap",
+          "name": "ORN_30",
+          "file": "gfx/orn30.png",
+          "memoryFormat": "8Bit"
+        },
+        {
+          "type": "bitmap",
+          "name": "ORN_31",
+          "file": "gfx/orn31.png",
+          "memoryFormat": "8Bit"
+        },
+        {
+          "type": "bitmap",
+          "name": "ORN_32",
+          "file": "gfx/orn32.png",
+          "memoryFormat": "8Bit"
+        },
+        {
+          "type": "bitmap",
+          "name": "ORN_33",
+          "file": "gfx/orn33.png",
+          "memoryFormat": "8Bit"
+        },
+        {
+          "type": "bitmap",
+          "name": "TAB_PART_0",
+          "file": "gfx/tab_part0.png",
+          "memoryFormat": "8Bit"
+        },
+        {
+          "type": "bitmap",
+          "name": "TAB_PART_1",
+          "file": "gfx/tab_part1.png",
+          "memoryFormat": "8Bit"
+        },
+        {
+          "type": "bitmap",
+          "name": "TAB_PART_2",
+          "file": "gfx/tab_part2.png",
+          "memoryFormat": "8Bit"
+        },
+        {
+          "type": "bitmap",
+          "name": "TAB_PART_3",
+          "file": "gfx/tab_part3.png",
+          "memoryFormat": "8Bit"
+        },
+        {
+          "type": "bitmap",
+          "name": "TAB_PART_4",
+          "file": "gfx/tab_part4.png",
+          "memoryFormat": "8Bit"
+        },
+        {
+          "type": "bitmap",
+          "name": "TAB_PART_5",
+          "file": "gfx/tab_part5.png",
+          "memoryFormat": "8Bit"
+        },
+        {
+          "type": "bitmap",
+          "name": "BUILDING_0",
+          "file": "gfx/building0.png",
+          "memoryFormat": "8Bit"
+        },
+        {
+          "type": "bitmap",
+          "name": "BUILDING_1",
+          "file": "gfx/building1.png",
+          "memoryFormat": "8Bit"
+        },
+        {
+          "type": "bitmap",
+          "name": "BUILDING_2",
+          "file": "gfx/building2.png",
+          "memoryFormat": "8Bit"
+        },
+        {
+          "type": "bitmap",
+          "name": "BUILDING_3",
+          "file": "gfx/building3.png",
+          "memoryFormat": "8Bit"
+        },
+        {
+          "type": "bitmap",
+          "name": "BUILDING_4",
+          "file": "gfx/building4.png",
+          "memoryFormat": "8Bit"
+        },
+        {
+          "type": "bitmap",
+          "name": "BUILDING_5",
+          "file": "gfx/building5.png",
+          "memoryFormat": "8Bit"
+        },
+        {
+          "type": "bitmap",
+          "name": "BUILDING_6",
+          "file": "gfx/building6.png",
+          "memoryFormat": "8Bit"
+        },
+        {
+          "type": "bitmap",
+          "name": "BUILDING_7",
+          "file": "gfx/building7.png",
+          "memoryFormat": "8Bit"
+        },
+        {
+          "type": "bitmap",
+          "name": "BUILDING_8",
+          "file": "gfx/building8.png",
+          "memoryFormat": "8Bit"
+        },
+        {
+          "type": "bitmap",
+          "name": "BUILDING_9",
+          "file": "gfx/building9.png",
+          "memoryFormat": "8Bit"
+        },
+        {
+          "type": "bitmap",
+          "name": "BUILDING_10",
+          "file": "gfx/building10.png",
+          "memoryFormat": "8Bit"
+        },
+        {
+          "type": "bitmap",
+          "name": "PORTRAIT",
+          "file": "gfx/portrait.png",
+          "memoryFormat": "8Bit"
+        },
+        {
+          "type": "bitmap",
+          "name": "SWORD",
+          "file": "gfx/sword.png",
+          "memoryFormat": "8Bit"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHIELD",
+          "file": "gfx/shield.png",
+          "memoryFormat": "8Bit"
+        },
+        {
+          "type": "bitmap",
+          "name": "LOCATION",
+          "file": "gfx/location.png",
+          "memoryFormat": "8Bit"
+        }
+      ]
+    }
+  }
+}

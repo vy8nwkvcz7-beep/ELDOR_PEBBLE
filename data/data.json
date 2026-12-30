@@ -1,0 +1,2149 @@
+{
+  "schema_version": 5,
+  "sources": {
+    "workbook": "Сеты Элдора из магазина (1).xlsx",
+    "xp_bounds": "Six user-provided LEVEL.JAVA screenshots, level 1 from worksheet Прокачка"
+  },
+  "notes": [
+    "All values are direct transcriptions of the user-provided material; null means no supplied value.",
+    "Equipment prices are preserved as bronze for the offline economy, per the owner; 100 bronze = 1 silver, 100 silver = 1 gold.",
+    "Monster reward rows are observations, not universal rules, and must match both player and monster level.",
+    "The screenshots show one playerLevel increment when expCur >= expMax. Behavior for multiple levels at once and beyond level 50 is not established.",
+    "Transition reward amounts are transcribed as labelled in the workbook; when the server pays them is not specified.",
+    "Combo effects are literal strings, not executable combat mechanics.",
+    "Additional user-reported rewards preserve unknown monster names and experience modifiers as null; no formula inferred."
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "exp_min": 0,
+      "exp_max": 100,
+      "exp_required": 100,
+      "base_hp": 100,
+      "reported_transition_reward_copper": 500
+    },
+    {
+      "level": 2,
+      "exp_min": 100,
+      "exp_max": 250,
+      "exp_required": 150,
+      "base_hp": 120,
+      "reported_transition_reward_copper": 500
+    },
+    {
+      "level": 3,
+      "exp_min": 250,
+      "exp_max": 470,
+      "exp_required": 220,
+      "base_hp": 140,
+      "reported_transition_reward_copper": 500
+    },
+    {
+      "level": 4,
+      "exp_min": 470,
+      "exp_max": 800,
+      "exp_required": 330,
+      "base_hp": 160,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 5,
+      "exp_min": 800,
+      "exp_max": 1250,
+      "exp_required": 450,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 6,
+      "exp_min": 1250,
+      "exp_max": 2000,
+      "exp_required": 750,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 7,
+      "exp_min": 2000,
+      "exp_max": 2950,
+      "exp_required": 950,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 8,
+      "exp_min": 2950,
+      "exp_max": 4300,
+      "exp_required": 1350,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 9,
+      "exp_min": 4300,
+      "exp_max": 6200,
+      "exp_required": 1900,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 10,
+      "exp_min": 6200,
+      "exp_max": 8900,
+      "exp_required": 2700,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 11,
+      "exp_min": 8900,
+      "exp_max": 12500,
+      "exp_required": 3600,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 12,
+      "exp_min": 12500,
+      "exp_max": 17300,
+      "exp_required": 4800,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 13,
+      "exp_min": 17300,
+      "exp_max": 23700,
+      "exp_required": 6400,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 14,
+      "exp_min": 23700,
+      "exp_max": 32300,
+      "exp_required": 8600,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 15,
+      "exp_min": 32300,
+      "exp_max": 43400,
+      "exp_required": 11100,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 16,
+      "exp_min": 43400,
+      "exp_max": 57800,
+      "exp_required": 14400,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 17,
+      "exp_min": 57800,
+      "exp_max": 76200,
+      "exp_required": 18400,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 18,
+      "exp_min": 76200,
+      "exp_max": 99300,
+      "exp_required": 23100,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 19,
+      "exp_min": 99300,
+      "exp_max": 128000,
+      "exp_required": 28700,
+      "base_hp": 460,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 20,
+      "exp_min": 128000,
+      "exp_max": 163500,
+      "exp_required": 35500,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 21,
+      "exp_min": 163500,
+      "exp_max": 206500,
+      "exp_required": 43000,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 22,
+      "exp_min": 206500,
+      "exp_max": 258000,
+      "exp_required": 51500,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 23,
+      "exp_min": 258000,
+      "exp_max": 319000,
+      "exp_required": 61000,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 24,
+      "exp_min": 319000,
+      "exp_max": 391000,
+      "exp_required": 72000,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 25,
+      "exp_min": 391000,
+      "exp_max": 473000,
+      "exp_required": 82000,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 26,
+      "exp_min": 473000,
+      "exp_max": 567000,
+      "exp_required": 94000,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 27,
+      "exp_min": 567000,
+      "exp_max": 673000,
+      "exp_required": 106000,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 28,
+      "exp_min": 673000,
+      "exp_max": 791000,
+      "exp_required": 118000,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 29,
+      "exp_min": 791000,
+      "exp_max": 920000,
+      "exp_required": 129000,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 30,
+      "exp_min": 920000,
+      "exp_max": 1062000,
+      "exp_required": 142000,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 31,
+      "exp_min": 1062000,
+      "exp_max": 1218000,
+      "exp_required": 156000,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 32,
+      "exp_min": 1218000,
+      "exp_max": 1390000,
+      "exp_required": 172000,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 33,
+      "exp_min": 1390000,
+      "exp_max": 1579000,
+      "exp_required": 189000,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 34,
+      "exp_min": 1579000,
+      "exp_max": 1787000,
+      "exp_required": 208000,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 35,
+      "exp_min": 1787000,
+      "exp_max": 2016000,
+      "exp_required": 229000,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 36,
+      "exp_min": 2016000,
+      "exp_max": 2268000,
+      "exp_required": 252000,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 37,
+      "exp_min": 2268000,
+      "exp_max": 2545000,
+      "exp_required": 277000,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 38,
+      "exp_min": 2545000,
+      "exp_max": 2850000,
+      "exp_required": 305000,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 39,
+      "exp_min": 2850000,
+      "exp_max": 3186000,
+      "exp_required": 336000,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 40,
+      "exp_min": 3186000,
+      "exp_max": 3556000,
+      "exp_required": 370000,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 41,
+      "exp_min": 3556000,
+      "exp_max": 3963000,
+      "exp_required": 407000,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 42,
+      "exp_min": 3963000,
+      "exp_max": 4411000,
+      "exp_required": 448000,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 43,
+      "exp_min": 4411000,
+      "exp_max": 4904000,
+      "exp_required": 493000,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 44,
+      "exp_min": 4904000,
+      "exp_max": 5446000,
+      "exp_required": 542000,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 45,
+      "exp_min": 5446000,
+      "exp_max": 6042000,
+      "exp_required": 596000,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 46,
+      "exp_min": 6042000,
+      "exp_max": 6698000,
+      "exp_required": 656000,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 47,
+      "exp_min": 6698000,
+      "exp_max": 7420000,
+      "exp_required": 722000,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 48,
+      "exp_min": 7420000,
+      "exp_max": 8214000,
+      "exp_required": 794000,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 49,
+      "exp_min": 8214000,
+      "exp_max": 9087000,
+      "exp_required": 873000,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    },
+    {
+      "level": 50,
+      "exp_min": 9087000,
+      "exp_max": 9999999,
+      "exp_required": 912999,
+      "base_hp": null,
+      "reported_transition_reward_copper": null
+    }
+  ],
+  "sets": [
+    {
+      "name": "Кожаный",
+      "total_price": 13600,
+      "hp": 60,
+      "damage": 7,
+      "min_level": 1,
+      "full_level": 3
+    },
+    {
+      "name": "Кожаный усиленный",
+      "total_price": 27200,
+      "hp": 120,
+      "damage": 14,
+      "min_level": 3,
+      "full_level": 5
+    },
+    {
+      "name": "Кольчужный",
+      "total_price": 40800,
+      "hp": 180,
+      "damage": 24,
+      "min_level": 5,
+      "full_level": 7
+    },
+    {
+      "name": "Пума",
+      "total_price": 92000,
+      "hp": 240,
+      "damage": 39,
+      "min_level": 7,
+      "full_level": 9
+    },
+    {
+      "name": "Штурмовой",
+      "total_price": 100000,
+      "hp": 240,
+      "damage": 56,
+      "min_level": 9,
+      "full_level": 11
+    },
+    {
+      "name": "Гномий",
+      "total_price": 116000,
+      "hp": 270,
+      "damage": 68,
+      "min_level": 11,
+      "full_level": 13
+    },
+    {
+      "name": "Тень",
+      "total_price": 132000,
+      "hp": 288,
+      "damage": 79,
+      "min_level": 13,
+      "full_level": 15
+    },
+    {
+      "name": "Дракона",
+      "total_price": 159000,
+      "hp": 348,
+      "damage": 98,
+      "min_level": 15,
+      "full_level": 17
+    },
+    {
+      "name": "Демонический",
+      "total_price": 205900,
+      "hp": 418,
+      "damage": 119,
+      "min_level": 17,
+      "full_level": 19
+    },
+    {
+      "name": "Паладин",
+      "total_price": 247200,
+      "hp": 500,
+      "damage": 142,
+      "min_level": 19,
+      "full_level": 21
+    },
+    {
+      "name": "Элитный",
+      "total_price": 296700,
+      "hp": 579,
+      "damage": 164,
+      "min_level": 21,
+      "full_level": 23
+    },
+    {
+      "name": "Возмездие",
+      "total_price": 356000,
+      "hp": 643,
+      "damage": 183,
+      "min_level": 23,
+      "full_level": 25
+    },
+    {
+      "name": "Хищник",
+      "total_price": 427100,
+      "hp": 708,
+      "damage": 202,
+      "min_level": 25,
+      "full_level": 27
+    }
+  ],
+  "equipment_parts": [
+    {
+      "set": "Кожаный",
+      "slot": "Шлем",
+      "name": "Кожаный шлем",
+      "required_level": 3,
+      "price": 1400,
+      "hp": 15,
+      "damage": 0,
+      "durability": 40
+    },
+    {
+      "set": "Кожаный",
+      "slot": "Нагрудник",
+      "name": "Кожаный нагрудник",
+      "required_level": 2,
+      "price": 2000,
+      "hp": 10,
+      "damage": 0,
+      "durability": 50
+    },
+    {
+      "set": "Кожаный",
+      "slot": "Наплечники",
+      "name": "Кожаные наплечники",
+      "required_level": 2,
+      "price": 1600,
+      "hp": 10,
+      "damage": 0,
+      "durability": 45
+    },
+    {
+      "set": "Кожаный",
+      "slot": "Наручи",
+      "name": "Кожаные наручи",
+      "required_level": 2,
+      "price": 1800,
+      "hp": 0,
+      "damage": 2,
+      "durability": 48
+    },
+    {
+      "set": "Кожаный",
+      "slot": "Поножи",
+      "name": "Кожаные поножи",
+      "required_level": 1,
+      "price": 1000,
+      "hp": 5,
+      "damage": 0,
+      "durability": 42
+    },
+    {
+      "set": "Кожаный",
+      "slot": "Сапоги",
+      "name": "Кожаные сапоги",
+      "required_level": 1,
+      "price": 1200,
+      "hp": 5,
+      "damage": 0,
+      "durability": 45
+    },
+    {
+      "set": "Кожаный",
+      "slot": "Щит",
+      "name": "Деревянный щит",
+      "required_level": 3,
+      "price": 2200,
+      "hp": 15,
+      "damage": 0,
+      "durability": 60
+    },
+    {
+      "set": "Кожаный",
+      "slot": "Оружие",
+      "name": "Дубина",
+      "required_level": 3,
+      "price": 2400,
+      "hp": 0,
+      "damage": 5,
+      "durability": 55
+    },
+    {
+      "set": "Кожаный усиленный",
+      "slot": "Шлем",
+      "name": "Кожаный усиленный шлем",
+      "required_level": 5,
+      "price": 2800,
+      "hp": 25,
+      "damage": 0,
+      "durability": 50
+    },
+    {
+      "set": "Кожаный усиленный",
+      "slot": "Нагрудник",
+      "name": "Кожаный усиленный нагрудник",
+      "required_level": 4,
+      "price": 4000,
+      "hp": 20,
+      "damage": 0,
+      "durability": 60
+    },
+    {
+      "set": "Кожаный усиленный",
+      "slot": "Наплечники",
+      "name": "Кожаные усиленные наплечники",
+      "required_level": 4,
+      "price": 3200,
+      "hp": 20,
+      "damage": 0,
+      "durability": 55
+    },
+    {
+      "set": "Кожаный усиленный",
+      "slot": "Наручи",
+      "name": "Кожаные усиленные наручи",
+      "required_level": 4,
+      "price": 3600,
+      "hp": 0,
+      "damage": 4,
+      "durability": 58
+    },
+    {
+      "set": "Кожаный усиленный",
+      "slot": "Поножи",
+      "name": "Кожаные усиленные поножи",
+      "required_level": 3,
+      "price": 2000,
+      "hp": 15,
+      "damage": 0,
+      "durability": 52
+    },
+    {
+      "set": "Кожаный усиленный",
+      "slot": "Сапоги",
+      "name": "Кожаные усиленные сапоги",
+      "required_level": 3,
+      "price": 2400,
+      "hp": 15,
+      "damage": 0,
+      "durability": 55
+    },
+    {
+      "set": "Кожаный усиленный",
+      "slot": "Щит",
+      "name": "Деревянный усиленный щит",
+      "required_level": 5,
+      "price": 4400,
+      "hp": 25,
+      "damage": 0,
+      "durability": 70
+    },
+    {
+      "set": "Кожаный усиленный",
+      "slot": "Оружие",
+      "name": "Тесак",
+      "required_level": 5,
+      "price": 4800,
+      "hp": 0,
+      "damage": 10,
+      "durability": 65
+    },
+    {
+      "set": "Кольчужный",
+      "slot": "Шлем",
+      "name": "Кольчужный шлем",
+      "required_level": 7,
+      "price": 4200,
+      "hp": 35,
+      "damage": 0,
+      "durability": 60
+    },
+    {
+      "set": "Кольчужный",
+      "slot": "Нагрудник",
+      "name": "Кольчужный нагрудник",
+      "required_level": 6,
+      "price": 6000,
+      "hp": 30,
+      "damage": 0,
+      "durability": 70
+    },
+    {
+      "set": "Кольчужный",
+      "slot": "Наплечники",
+      "name": "Кольчужные наплечники",
+      "required_level": 6,
+      "price": 4800,
+      "hp": 30,
+      "damage": 0,
+      "durability": 65
+    },
+    {
+      "set": "Кольчужный",
+      "slot": "Наручи",
+      "name": "Кольчужные наручи",
+      "required_level": 6,
+      "price": 5400,
+      "hp": 0,
+      "damage": 8,
+      "durability": 68
+    },
+    {
+      "set": "Кольчужный",
+      "slot": "Поножи",
+      "name": "Кольчужные поножи",
+      "required_level": 5,
+      "price": 3000,
+      "hp": 25,
+      "damage": 0,
+      "durability": 62
+    },
+    {
+      "set": "Кольчужный",
+      "slot": "Сапоги",
+      "name": "Кольчужные сапоги",
+      "required_level": 5,
+      "price": 3600,
+      "hp": 25,
+      "damage": 0,
+      "durability": 65
+    },
+    {
+      "set": "Кольчужный",
+      "slot": "Щит",
+      "name": "Щит",
+      "required_level": 7,
+      "price": 6600,
+      "hp": 35,
+      "damage": 0,
+      "durability": 80
+    },
+    {
+      "set": "Кольчужный",
+      "slot": "Оружие",
+      "name": "Меч",
+      "required_level": 7,
+      "price": 7200,
+      "hp": 0,
+      "damage": 16,
+      "durability": 75
+    },
+    {
+      "set": "Пума",
+      "slot": "Шлем",
+      "name": "Шлем Пума",
+      "required_level": 9,
+      "price": 10000,
+      "hp": 45,
+      "damage": 0,
+      "durability": 70
+    },
+    {
+      "set": "Пума",
+      "slot": "Нагрудник",
+      "name": "Нагрудник Пума",
+      "required_level": 8,
+      "price": 13000,
+      "hp": 40,
+      "damage": 0,
+      "durability": 80
+    },
+    {
+      "set": "Пума",
+      "slot": "Наплечники",
+      "name": "Наплечники Пума",
+      "required_level": 8,
+      "price": 11000,
+      "hp": 40,
+      "damage": 0,
+      "durability": 75
+    },
+    {
+      "set": "Пума",
+      "slot": "Наручи",
+      "name": "Наручи Пума",
+      "required_level": 8,
+      "price": 12000,
+      "hp": 0,
+      "damage": 14,
+      "durability": 78
+    },
+    {
+      "set": "Пума",
+      "slot": "Поножи",
+      "name": "Поножи Пума",
+      "required_level": 7,
+      "price": 8000,
+      "hp": 35,
+      "damage": 0,
+      "durability": 72
+    },
+    {
+      "set": "Пума",
+      "slot": "Сапоги",
+      "name": "Сапоги Пума",
+      "required_level": 7,
+      "price": 9000,
+      "hp": 35,
+      "damage": 0,
+      "durability": 75
+    },
+    {
+      "set": "Пума",
+      "slot": "Щит",
+      "name": "Щит Пума",
+      "required_level": 9,
+      "price": 14000,
+      "hp": 45,
+      "damage": 0,
+      "durability": 90
+    },
+    {
+      "set": "Пума",
+      "slot": "Оружие",
+      "name": "Топор Пума",
+      "required_level": 9,
+      "price": 15000,
+      "hp": 0,
+      "damage": 25,
+      "durability": 85
+    },
+    {
+      "set": "Штурмовой",
+      "slot": "Шлем",
+      "name": "Штурмовой шлем",
+      "required_level": 11,
+      "price": 11000,
+      "hp": 45,
+      "damage": 2,
+      "durability": 80
+    },
+    {
+      "set": "Штурмовой",
+      "slot": "Нагрудник",
+      "name": "Штурмовой нагрудник",
+      "required_level": 10,
+      "price": 14000,
+      "hp": 40,
+      "damage": 2,
+      "durability": 90
+    },
+    {
+      "set": "Штурмовой",
+      "slot": "Наплечники",
+      "name": "Штурмовые наплечники",
+      "required_level": 10,
+      "price": 12000,
+      "hp": 40,
+      "damage": 2,
+      "durability": 85
+    },
+    {
+      "set": "Штурмовой",
+      "slot": "Наручи",
+      "name": "Штурмовые наручи",
+      "required_level": 10,
+      "price": 13000,
+      "hp": 0,
+      "damage": 16,
+      "durability": 88
+    },
+    {
+      "set": "Штурмовой",
+      "slot": "Поножи",
+      "name": "Штурмовые поножи",
+      "required_level": 9,
+      "price": 9000,
+      "hp": 35,
+      "damage": 2,
+      "durability": 82
+    },
+    {
+      "set": "Штурмовой",
+      "slot": "Сапоги",
+      "name": "Штурмовые сапоги",
+      "required_level": 9,
+      "price": 10000,
+      "hp": 35,
+      "damage": 2,
+      "durability": 85
+    },
+    {
+      "set": "Штурмовой",
+      "slot": "Щит",
+      "name": "Штурмовой щит",
+      "required_level": 11,
+      "price": 15000,
+      "hp": 45,
+      "damage": 2,
+      "durability": 100
+    },
+    {
+      "set": "Штурмовой",
+      "slot": "Оружие",
+      "name": "Штурмовой меч",
+      "required_level": 11,
+      "price": 16000,
+      "hp": 0,
+      "damage": 28,
+      "durability": 95
+    },
+    {
+      "set": "Гномий",
+      "slot": "Шлем",
+      "name": "Гномий шлем",
+      "required_level": 13,
+      "price": 13000,
+      "hp": 50,
+      "damage": 3,
+      "durability": 90
+    },
+    {
+      "set": "Гномий",
+      "slot": "Нагрудник",
+      "name": "Гномий нагрудник",
+      "required_level": 12,
+      "price": 16000,
+      "hp": 45,
+      "damage": 3,
+      "durability": 100
+    },
+    {
+      "set": "Гномий",
+      "slot": "Наплечники",
+      "name": "Гномьи наплечники",
+      "required_level": 12,
+      "price": 14000,
+      "hp": 45,
+      "damage": 3,
+      "durability": 95
+    },
+    {
+      "set": "Гномий",
+      "slot": "Наручи",
+      "name": "Гномьи наручи",
+      "required_level": 12,
+      "price": 15000,
+      "hp": 0,
+      "damage": 18,
+      "durability": 98
+    },
+    {
+      "set": "Гномий",
+      "slot": "Поножи",
+      "name": "Гномьи поножи",
+      "required_level": 11,
+      "price": 11000,
+      "hp": 40,
+      "damage": 3,
+      "durability": 92
+    },
+    {
+      "set": "Гномий",
+      "slot": "Сапоги",
+      "name": "Гномьи сапоги",
+      "required_level": 11,
+      "price": 12000,
+      "hp": 40,
+      "damage": 3,
+      "durability": 95
+    },
+    {
+      "set": "Гномий",
+      "slot": "Щит",
+      "name": "Гномий щит",
+      "required_level": 13,
+      "price": 17000,
+      "hp": 50,
+      "damage": 3,
+      "durability": 110
+    },
+    {
+      "set": "Гномий",
+      "slot": "Оружие",
+      "name": "Гномий молот",
+      "required_level": 13,
+      "price": 18000,
+      "hp": 0,
+      "damage": 32,
+      "durability": 105
+    },
+    {
+      "set": "Тень",
+      "slot": "Шлем",
+      "name": "Шлем Тень",
+      "required_level": 15,
+      "price": 15000,
+      "hp": 53,
+      "damage": 3,
+      "durability": 100
+    },
+    {
+      "set": "Тень",
+      "slot": "Нагрудник",
+      "name": "Нагрудник Тень",
+      "required_level": 14,
+      "price": 18000,
+      "hp": 48,
+      "damage": 3,
+      "durability": 110
+    },
+    {
+      "set": "Тень",
+      "slot": "Наплечники",
+      "name": "Наплечники Тень",
+      "required_level": 14,
+      "price": 16000,
+      "hp": 48,
+      "damage": 3,
+      "durability": 105
+    },
+    {
+      "set": "Тень",
+      "slot": "Наручи",
+      "name": "Наручи Тень",
+      "required_level": 14,
+      "price": 17000,
+      "hp": 0,
+      "damage": 23,
+      "durability": 108
+    },
+    {
+      "set": "Тень",
+      "slot": "Поножи",
+      "name": "Поножи Тень",
+      "required_level": 13,
+      "price": 13000,
+      "hp": 43,
+      "damage": 3,
+      "durability": 102
+    },
+    {
+      "set": "Тень",
+      "slot": "Сапоги",
+      "name": "Сапоги Тень",
+      "required_level": 13,
+      "price": 14000,
+      "hp": 43,
+      "damage": 3,
+      "durability": 105
+    },
+    {
+      "set": "Тень",
+      "slot": "Щит",
+      "name": "Щит Тень",
+      "required_level": 15,
+      "price": 19000,
+      "hp": 53,
+      "damage": 3,
+      "durability": 120
+    },
+    {
+      "set": "Тень",
+      "slot": "Оружие",
+      "name": "Коса Тень",
+      "required_level": 15,
+      "price": 20000,
+      "hp": 0,
+      "damage": 38,
+      "durability": 115
+    },
+    {
+      "set": "Дракона",
+      "slot": "Шлем",
+      "name": "Шлем Дракона",
+      "required_level": 17,
+      "price": 18000,
+      "hp": 64,
+      "damage": 4,
+      "durability": 110
+    },
+    {
+      "set": "Дракона",
+      "slot": "Нагрудник",
+      "name": "Нагрудник Дракона",
+      "required_level": 16,
+      "price": 22000,
+      "hp": 58,
+      "damage": 4,
+      "durability": 120
+    },
+    {
+      "set": "Дракона",
+      "slot": "Наплечники",
+      "name": "Наплечники Дракона",
+      "required_level": 16,
+      "price": 19000,
+      "hp": 56,
+      "damage": 4,
+      "durability": 115
+    },
+    {
+      "set": "Дракона",
+      "slot": "Наручи",
+      "name": "Наручи Дракона",
+      "required_level": 16,
+      "price": 20000,
+      "hp": 0,
+      "damage": 28,
+      "durability": 118
+    },
+    {
+      "set": "Дракона",
+      "slot": "Поножи",
+      "name": "Поножи Дракона",
+      "required_level": 15,
+      "price": 16000,
+      "hp": 52,
+      "damage": 4,
+      "durability": 112
+    },
+    {
+      "set": "Дракона",
+      "slot": "Сапоги",
+      "name": "Сапоги Дракона",
+      "required_level": 15,
+      "price": 17000,
+      "hp": 54,
+      "damage": 4,
+      "durability": 115
+    },
+    {
+      "set": "Дракона",
+      "slot": "Щит",
+      "name": "Щит Дракона",
+      "required_level": 17,
+      "price": 23000,
+      "hp": 64,
+      "damage": 4,
+      "durability": 130
+    },
+    {
+      "set": "Дракона",
+      "slot": "Оружие",
+      "name": "Меч Дракона",
+      "required_level": 17,
+      "price": 24000,
+      "hp": 0,
+      "damage": 46,
+      "durability": 125
+    },
+    {
+      "set": "Демонический",
+      "slot": "Шлем",
+      "name": "Демонический шлем",
+      "required_level": 19,
+      "price": 23300,
+      "hp": 77,
+      "damage": 5,
+      "durability": 120
+    },
+    {
+      "set": "Демонический",
+      "slot": "Нагрудник",
+      "name": "Демонический нагрудник",
+      "required_level": 18,
+      "price": 28500,
+      "hp": 70,
+      "damage": 5,
+      "durability": 130
+    },
+    {
+      "set": "Демонический",
+      "slot": "Наплечники",
+      "name": "Демонические наплечники",
+      "required_level": 18,
+      "price": 24600,
+      "hp": 67,
+      "damage": 5,
+      "durability": 125
+    },
+    {
+      "set": "Демонический",
+      "slot": "Наручи",
+      "name": "Демонические наручи",
+      "required_level": 18,
+      "price": 25900,
+      "hp": 0,
+      "damage": 34,
+      "durability": 128
+    },
+    {
+      "set": "Демонический",
+      "slot": "Поножи",
+      "name": "Демонические поножи",
+      "required_level": 17,
+      "price": 20700,
+      "hp": 62,
+      "damage": 5,
+      "durability": 122
+    },
+    {
+      "set": "Демонический",
+      "slot": "Сапоги",
+      "name": "Демонические сапоги",
+      "required_level": 17,
+      "price": 22000,
+      "hp": 65,
+      "damage": 5,
+      "durability": 125
+    },
+    {
+      "set": "Демонический",
+      "slot": "Щит",
+      "name": "Демонический щит",
+      "required_level": 19,
+      "price": 29800,
+      "hp": 77,
+      "damage": 5,
+      "durability": 140
+    },
+    {
+      "set": "Демонический",
+      "slot": "Оружие",
+      "name": "Демонический молот",
+      "required_level": 19,
+      "price": 31100,
+      "hp": 0,
+      "damage": 55,
+      "durability": 135
+    },
+    {
+      "set": "Паладин",
+      "slot": "Шлем",
+      "name": "Шлем Паладин",
+      "required_level": 21,
+      "price": 28000,
+      "hp": 92,
+      "damage": 6,
+      "durability": 130
+    },
+    {
+      "set": "Паладин",
+      "slot": "Нагрудник",
+      "name": "Нагрудник Паладин",
+      "required_level": 20,
+      "price": 34200,
+      "hp": 84,
+      "damage": 6,
+      "durability": 140
+    },
+    {
+      "set": "Паладин",
+      "slot": "Наплечники",
+      "name": "Наплечники Паладин",
+      "required_level": 20,
+      "price": 29500,
+      "hp": 80,
+      "damage": 6,
+      "durability": 135
+    },
+    {
+      "set": "Паладин",
+      "slot": "Наручи",
+      "name": "Наручи Паладин",
+      "required_level": 20,
+      "price": 31100,
+      "hp": 0,
+      "damage": 40,
+      "durability": 138
+    },
+    {
+      "set": "Паладин",
+      "slot": "Поножи",
+      "name": "Поножи Паладин",
+      "required_level": 19,
+      "price": 24900,
+      "hp": 74,
+      "damage": 6,
+      "durability": 132
+    },
+    {
+      "set": "Паладин",
+      "slot": "Сапоги",
+      "name": "Сапоги Паладин",
+      "required_level": 19,
+      "price": 26400,
+      "hp": 78,
+      "damage": 6,
+      "durability": 135
+    },
+    {
+      "set": "Паладин",
+      "slot": "Щит",
+      "name": "Щит Паладин",
+      "required_level": 21,
+      "price": 35800,
+      "hp": 92,
+      "damage": 6,
+      "durability": 150
+    },
+    {
+      "set": "Паладин",
+      "slot": "Оружие",
+      "name": "Меч Паладин",
+      "required_level": 21,
+      "price": 37300,
+      "hp": 0,
+      "damage": 66,
+      "durability": 145
+    },
+    {
+      "set": "Элитный",
+      "slot": "Шлем",
+      "name": "Элитный шлем",
+      "required_level": 23,
+      "price": 33600,
+      "hp": 106,
+      "damage": 7,
+      "durability": 140
+    },
+    {
+      "set": "Элитный",
+      "slot": "Нагрудник",
+      "name": "Элитный нагрудник",
+      "required_level": 22,
+      "price": 41000,
+      "hp": 98,
+      "damage": 7,
+      "durability": 150
+    },
+    {
+      "set": "Элитный",
+      "slot": "Наплечники",
+      "name": "Элитные наплечники",
+      "required_level": 22,
+      "price": 35400,
+      "hp": 93,
+      "damage": 7,
+      "durability": 145
+    },
+    {
+      "set": "Элитный",
+      "slot": "Наручи",
+      "name": "Элитные наручи",
+      "required_level": 22,
+      "price": 37300,
+      "hp": 0,
+      "damage": 46,
+      "durability": 148
+    },
+    {
+      "set": "Элитный",
+      "slot": "Поножи",
+      "name": "Элитные поножи",
+      "required_level": 21,
+      "price": 29900,
+      "hp": 86,
+      "damage": 7,
+      "durability": 142
+    },
+    {
+      "set": "Элитный",
+      "slot": "Сапоги",
+      "name": "Элитные сапоги",
+      "required_level": 21,
+      "price": 31700,
+      "hp": 90,
+      "damage": 7,
+      "durability": 145
+    },
+    {
+      "set": "Элитный",
+      "slot": "Щит",
+      "name": "Элитный щит",
+      "required_level": 23,
+      "price": 43000,
+      "hp": 106,
+      "damage": 7,
+      "durability": 160
+    },
+    {
+      "set": "Элитный",
+      "slot": "Оружие",
+      "name": "Элитная секира",
+      "required_level": 23,
+      "price": 44800,
+      "hp": 0,
+      "damage": 76,
+      "durability": 155
+    },
+    {
+      "set": "Возмездие",
+      "slot": "Шлем",
+      "name": "Шлем Возмездие",
+      "required_level": 25,
+      "price": 40300,
+      "hp": 118,
+      "damage": 8,
+      "durability": 150
+    },
+    {
+      "set": "Возмездие",
+      "slot": "Нагрудник",
+      "name": "Нагрудник Возмездие",
+      "required_level": 24,
+      "price": 49200,
+      "hp": 109,
+      "damage": 8,
+      "durability": 160
+    },
+    {
+      "set": "Возмездие",
+      "slot": "Наплечники",
+      "name": "Наплечники Возмездие",
+      "required_level": 24,
+      "price": 42500,
+      "hp": 103,
+      "damage": 8,
+      "durability": 155
+    },
+    {
+      "set": "Возмездие",
+      "slot": "Наручи",
+      "name": "Наручи Возмездие",
+      "required_level": 24,
+      "price": 44800,
+      "hp": 0,
+      "damage": 51,
+      "durability": 158
+    },
+    {
+      "set": "Возмездие",
+      "slot": "Поножи",
+      "name": "Поножи Возмездие",
+      "required_level": 23,
+      "price": 35900,
+      "hp": 95,
+      "damage": 8,
+      "durability": 152
+    },
+    {
+      "set": "Возмездие",
+      "slot": "Сапоги",
+      "name": "Сапоги Возмездие",
+      "required_level": 23,
+      "price": 38000,
+      "hp": 100,
+      "damage": 8,
+      "durability": 155
+    },
+    {
+      "set": "Возмездие",
+      "slot": "Щит",
+      "name": "Щит Возмездие",
+      "required_level": 25,
+      "price": 51600,
+      "hp": 118,
+      "damage": 8,
+      "durability": 170
+    },
+    {
+      "set": "Возмездие",
+      "slot": "Оружие",
+      "name": "Меч Возмездие",
+      "required_level": 25,
+      "price": 53700,
+      "hp": 0,
+      "damage": 84,
+      "durability": 165
+    },
+    {
+      "set": "Хищник",
+      "slot": "Шлем",
+      "name": "Шлем Хищник",
+      "required_level": 27,
+      "price": 48300,
+      "hp": 130,
+      "damage": 9,
+      "durability": 160
+    },
+    {
+      "set": "Хищник",
+      "slot": "Нагрудник",
+      "name": "Нагрудник Хищник",
+      "required_level": 26,
+      "price": 59000,
+      "hp": 120,
+      "damage": 9,
+      "durability": 170
+    },
+    {
+      "set": "Хищник",
+      "slot": "Наплечники",
+      "name": "Наплечники Хищник",
+      "required_level": 26,
+      "price": 51000,
+      "hp": 113,
+      "damage": 9,
+      "durability": 165
+    },
+    {
+      "set": "Хищник",
+      "slot": "Наручи",
+      "name": "Наручи Хищник",
+      "required_level": 26,
+      "price": 53800,
+      "hp": 0,
+      "damage": 56,
+      "durability": 168
+    },
+    {
+      "set": "Хищник",
+      "slot": "Поножи",
+      "name": "Поножи Хищник",
+      "required_level": 25,
+      "price": 43100,
+      "hp": 105,
+      "damage": 9,
+      "durability": 162
+    },
+    {
+      "set": "Хищник",
+      "slot": "Сапоги",
+      "name": "Сапоги Хищник",
+      "required_level": 25,
+      "price": 45600,
+      "hp": 110,
+      "damage": 9,
+      "durability": 165
+    },
+    {
+      "set": "Хищник",
+      "slot": "Щит",
+      "name": "Щит Хищник",
+      "required_level": 27,
+      "price": 61900,
+      "hp": 130,
+      "damage": 9,
+      "durability": 180
+    },
+    {
+      "set": "Хищник",
+      "slot": "Оружие",
+      "name": "Топор Хищник",
+      "required_level": 27,
+      "price": 64400,
+      "hp": 0,
+      "damage": 92,
+      "durability": 175
+    }
+  ],
+  "super_moves": [
+    {
+      "number": 1,
+      "hits": 2,
+      "sequence": "↑ ↓",
+      "damage": "+2",
+      "bleeding": null,
+      "hp_gain": null
+    },
+    {
+      "number": 2,
+      "hits": 3,
+      "sequence": "→ ↓ ↑",
+      "damage": "+5",
+      "bleeding": null,
+      "hp_gain": null
+    },
+    {
+      "number": 3,
+      "hits": 3,
+      "sequence": "↓ ↑ ↑",
+      "damage": "+8",
+      "bleeding": null,
+      "hp_gain": null
+    },
+    {
+      "number": 4,
+      "hits": 4,
+      "sequence": "↑ → → ↓",
+      "damage": "+12",
+      "bleeding": "3, 3",
+      "hp_gain": null
+    },
+    {
+      "number": 5,
+      "hits": 4,
+      "sequence": "↓ ↑ → →",
+      "damage": "+15",
+      "bleeding": "4, 4",
+      "hp_gain": null
+    },
+    {
+      "number": 6,
+      "hits": 4,
+      "sequence": "↓ → ↑ →",
+      "damage": "+18",
+      "bleeding": "5, 5",
+      "hp_gain": null
+    },
+    {
+      "number": 7,
+      "hits": 5,
+      "sequence": "→ ↓ ↓ → ↑",
+      "damage": "+20",
+      "bleeding": "7, 5, 3",
+      "hp_gain": null
+    },
+    {
+      "number": 8,
+      "hits": 5,
+      "sequence": "↓ → ↑ ↑ →",
+      "damage": "+22",
+      "bleeding": "9, 7, 5",
+      "hp_gain": null
+    },
+    {
+      "number": 9,
+      "hits": 5,
+      "sequence": "↑ → ↑ ↑ →",
+      "damage": "+24",
+      "bleeding": "11, 9, 7",
+      "hp_gain": null
+    },
+    {
+      "number": 10,
+      "hits": 5,
+      "sequence": "→ → ↑ → →",
+      "damage": "+26",
+      "bleeding": "13, 11, 9",
+      "hp_gain": null
+    },
+    {
+      "number": 11,
+      "hits": 6,
+      "sequence": "↑ ↑ ↑ ↑ ↑ →",
+      "damage": "+28",
+      "bleeding": null,
+      "hp_gain": 10
+    },
+    {
+      "number": 12,
+      "hits": 6,
+      "sequence": "→ ↓ → → → →",
+      "damage": "+30",
+      "bleeding": null,
+      "hp_gain": 20
+    },
+    {
+      "number": 13,
+      "hits": 6,
+      "sequence": "↓ → ↓ ↓ → →",
+      "damage": "+32",
+      "bleeding": null,
+      "hp_gain": 30
+    },
+    {
+      "number": 14,
+      "hits": 6,
+      "sequence": "→ → → ↓ ↓ →",
+      "damage": "+34",
+      "bleeding": null,
+      "hp_gain": 40
+    },
+    {
+      "number": 15,
+      "hits": 6,
+      "sequence": "→ → → ↓ → ↑",
+      "damage": "+36",
+      "bleeding": null,
+      "hp_gain": 50
+    },
+    {
+      "number": 16,
+      "hits": 7,
+      "sequence": "↓ ↓ ↑ → ↑ ↑ ↑",
+      "damage": "+100%",
+      "bleeding": "25%, 25%",
+      "hp_gain": 60
+    },
+    {
+      "number": 17,
+      "hits": 7,
+      "sequence": "→ ↑ ↑ ↑ ↑ → →",
+      "damage": "+100%",
+      "bleeding": "25%, 25%, 25%",
+      "hp_gain": 70
+    },
+    {
+      "number": 18,
+      "hits": 7,
+      "sequence": "→ ↓ → → ↑ → ↑",
+      "damage": "+100%",
+      "bleeding": "25%, 25%, 25%",
+      "hp_gain": 80
+    },
+    {
+      "number": 19,
+      "hits": 7,
+      "sequence": "→ → → ↑ ↑ → ↑",
+      "damage": "+100%",
+      "bleeding": "25%, 25%, 25%",
+      "hp_gain": 90
+    },
+    {
+      "number": 20,
+      "hits": 7,
+      "sequence": "↓ → → ↓ ↓ ↑ →",
+      "damage": "+100%",
+      "bleeding": "25%, 25%, 25%",
+      "hp_gain": 100
+    },
+    {
+      "number": 21,
+      "hits": 7,
+      "sequence": "→ ↓ ↓ ↓ ↓ → ↓",
+      "damage": "+100%",
+      "bleeding": "25%, 25%, 25%",
+      "hp_gain": 110
+    },
+    {
+      "number": 22,
+      "hits": 8,
+      "sequence": "↓ ↓ → ↓ → ↓ → →",
+      "damage": "+200%",
+      "bleeding": "50%, 17%",
+      "hp_gain": 120
+    },
+    {
+      "number": 23,
+      "hits": 8,
+      "sequence": "→ ↑ → → → → → ↓",
+      "damage": "+200%",
+      "bleeding": "50%, 17%, 17%",
+      "hp_gain": 130
+    },
+    {
+      "number": 24,
+      "hits": 8,
+      "sequence": "↓ ↑ → ↓ → → ↑ ↑",
+      "damage": "+200%",
+      "bleeding": "50%, 17%, 17%",
+      "hp_gain": 140
+    },
+    {
+      "number": 25,
+      "hits": 8,
+      "sequence": "→ → → → → ↑ ↑ ↑",
+      "damage": "+200%",
+      "bleeding": "50%, 17%, 17%",
+      "hp_gain": 150
+    },
+    {
+      "number": 26,
+      "hits": 8,
+      "sequence": "→ → ↓ → ↓ → → ↑",
+      "damage": "+200%",
+      "bleeding": "50%, 17%, 17%",
+      "hp_gain": 160
+    },
+    {
+      "number": 27,
+      "hits": 8,
+      "sequence": "→ → → ↑ → ↓ → →",
+      "damage": "+200%",
+      "bleeding": "50%, 17%, 17%",
+      "hp_gain": 170
+    },
+    {
+      "number": 28,
+      "hits": 8,
+      "sequence": "↓ ↑ → ↓ → → ↑ →",
+      "damage": "+200%",
+      "bleeding": "50%, 17%, 17%",
+      "hp_gain": 180
+    },
+    {
+      "number": 29,
+      "hits": 9,
+      "sequence": "↑ → → → ↓ → → ↓ ↓",
+      "damage": "+300%",
+      "bleeding": "50%, 38%, 13%",
+      "hp_gain": 190
+    },
+    {
+      "number": 30,
+      "hits": 9,
+      "sequence": "↓ ↓ ↓ ↓ → → → ↓ →",
+      "damage": "+300%",
+      "bleeding": "50%, 38%, 13%",
+      "hp_gain": 200
+    }
+  ],
+  "monster_reward_observations": [
+    {
+      "player_level": 1,
+      "name": "Крыса",
+      "monster_level": 1,
+      "xp_no_elixir": 8,
+      "copper": 10,
+      "wins_observed": 11
+    },
+    {
+      "player_level": 1,
+      "name": "Зомби",
+      "monster_level": 1,
+      "xp_no_elixir": 12,
+      "copper": 47,
+      "wins_observed": 2
+    },
+    {
+      "player_level": 1,
+      "name": "Имитатор",
+      "monster_level": 1,
+      "xp_no_elixir": 12,
+      "copper": 47,
+      "wins_observed": 4
+    },
+    {
+      "player_level": 2,
+      "name": "Крыса",
+      "monster_level": 1,
+      "xp_no_elixir": 8,
+      "copper": 9,
+      "wins_observed": 13
+    },
+    {
+      "player_level": 2,
+      "name": "Матёрый Крыс",
+      "monster_level": 2,
+      "xp_no_elixir": 10,
+      "copper": 15,
+      "wins_observed": 1
+    },
+    {
+      "player_level": 2,
+      "name": "Зомби",
+      "monster_level": 2,
+      "xp_no_elixir": 14,
+      "copper": 59,
+      "wins_observed": 1
+    },
+    {
+      "player_level": 2,
+      "name": "Имитатор",
+      "monster_level": 2,
+      "xp_no_elixir": 14,
+      "copper": 59,
+      "wins_observed": 2
+    },
+    {
+      "player_level": 3,
+      "name": "Крыса",
+      "monster_level": 1,
+      "xp_no_elixir": 7,
+      "copper": 8,
+      "wins_observed": 1
+    },
+    {
+      "player_level": 3,
+      "name": "Матёрый Крыс",
+      "monster_level": 2,
+      "xp_no_elixir": 9,
+      "copper": 14,
+      "wins_observed": 16
+    },
+    {
+      "player_level": 3,
+      "name": "Скелет",
+      "monster_level": 3,
+      "xp_no_elixir": 12,
+      "copper": 47,
+      "wins_observed": 1
+    },
+    {
+      "player_level": 3,
+      "name": "Зомби",
+      "monster_level": 3,
+      "xp_no_elixir": 8,
+      "copper": 10,
+      "wins_observed": 3
+    },
+    {
+      "player_level": 3,
+      "name": "Имитатор",
+      "monster_level": 3,
+      "xp_no_elixir": 8,
+      "copper": 10,
+      "wins_observed": 4
+    },
+    {
+      "player_level": 4,
+      "name": "Злобный Скелет",
+      "monster_level": 4,
+      "xp_no_elixir": 14,
+      "copper": 59,
+      "wins_observed": 1
+    }
+  ],
+  "additional_reward_observations": [
+    {
+      "player_level": 19,
+      "monster_level": 18,
+      "monster_name": null,
+      "xp_awarded": 57,
+      "silver": 2,
+      "bronze": 9,
+      "total_bronze": 209,
+      "experience_modifier": null,
+      "wins_observed": 1
+    },
+    {
+      "player_level": 19,
+      "monster_level": 19,
+      "monster_name": null,
+      "xp_awarded": 69,
+      "silver": 2,
+      "bronze": 48,
+      "total_bronze": 248,
+      "experience_modifier": null,
+      "wins_observed": 1
+    },
+    {
+      "player_level": 19,
+      "monster_level": 20,
+      "monster_name": null,
+      "xp_awarded": 83,
+      "silver": 2,
+      "bronze": 91,
+      "total_bronze": 291,
+      "experience_modifier": null,
+      "wins_observed": 1
+    }
+  ],
+  "monster_level_stats": [
+    {
+      "level": 1,
+      "hp": 100,
+      "damage": 1,
+      "defense": 0
+    },
+    {
+      "level": 2,
+      "hp": 120,
+      "damage": 15,
+      "defense": 0
+    },
+    {
+      "level": 3,
+      "hp": 140,
+      "damage": 20,
+      "defense": 0
+    },
+    {
+      "level": 4,
+      "hp": 160,
+      "damage": 25,
+      "defense": 0
+    },
+    {
+      "level": 5,
+      "hp": 200,
+      "damage": 30,
+      "defense": 0
+    },
+    {
+      "level": 6,
+      "hp": 240,
+      "damage": 35,
+      "defense": 0
+    },
+    {
+      "level": 7,
+      "hp": 300,
+      "damage": 45,
+      "defense": 0
+    },
+    {
+      "level": 8,
+      "hp": 360,
+      "damage": 50,
+      "defense": 0
+    },
+    {
+      "level": 9,
+      "hp": 400,
+      "damage": 54,
+      "defense": 0
+    },
+    {
+      "level": 10,
+      "hp": 440,
+      "damage": 58,
+      "defense": 0
+    },
+    {
+      "level": 11,
+      "hp": 490,
+      "damage": 63,
+      "defense": 0
+    },
+    {
+      "level": 12,
+      "hp": 540,
+      "damage": 68,
+      "defense": 0
+    },
+    {
+      "level": 13,
+      "hp": 600,
+      "damage": 73,
+      "defense": 0
+    },
+    {
+      "level": 14,
+      "hp": 650,
+      "damage": 78,
+      "defense": 0
+    },
+    {
+      "level": 15,
+      "hp": 680,
+      "damage": 85,
+      "defense": 0
+    },
+    {
+      "level": 16,
+      "hp": 730,
+      "damage": 90,
+      "defense": 0
+    },
+    {
+      "level": 17,
+      "hp": 780,
+      "damage": 95,
+      "defense": 0
+    },
+    {
+      "level": 18,
+      "hp": 820,
+      "damage": 110,
+      "defense": 0
+    },
+    {
+      "level": 19,
+      "hp": 860,
+      "damage": 120,
+      "defense": 0
+    },
+    {
+      "level": 20,
+      "hp": 920,
+      "damage": 140,
+      "defense": 0
+    },
+    {
+      "level": 21,
+      "hp": 980,
+      "damage": 160,
+      "defense": 0
+    },
+    {
+      "level": 22,
+      "hp": 1040,
+      "damage": 180,
+      "defense": 0
+    },
+    {
+      "level": 23,
+      "hp": 1120,
+      "damage": 205,
+      "defense": 0
+    },
+    {
+      "level": 24,
+      "hp": 1210,
+      "damage": 220,
+      "defense": 0
+    },
+    {
+      "level": 25,
+      "hp": 1305,
+      "damage": 237,
+      "defense": 0
+    },
+    {
+      "level": 26,
+      "hp": 1405,
+      "damage": 255,
+      "defense": 0
+    },
+    {
+      "level": 27,
+      "hp": 1520,
+      "damage": 275,
+      "defense": 0
+    },
+    {
+      "level": 28,
+      "hp": 1620,
+      "damage": 295,
+      "defense": 0
+    }
+  ],
+  "currency": {
+    "bronze_per_silver": 100,
+    "silver_per_gold": 100,
+    "bronze_per_gold": 10000
+  },
+  "initial_character": {
+    "level": 1,
+    "hp": 100,
+    "money_bronze": 6000,
+    "damage": 10,
+    "equipment": [],
+    "inventory": []
+  },
+  "combat_chances_percent": {
+    "monster_block": 4,
+    "monster_dodge": 4,
+    "player_block": 9,
+    "player_dodge": 9
+  },
+  "successful_block_damage": 0,
+  "model_rules": {
+    "source": "Owner-confirmed progression and estimated victory rewards for unobserved cases",
+    "no_reward_if_monster_at_least_levels_below_player": 5,
+    "player_hp_per_level": 20,
+    "player_damage_per_level": 2,
+    "transition_reward_bronze_per_five_level_band": 500,
+    "transition_reward_attained_level": true,
+    "transition_reward_start_level": 0,
+    "defense": 0
+  }
+}
