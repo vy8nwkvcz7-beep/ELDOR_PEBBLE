@@ -79,7 +79,7 @@ with tempfile.TemporaryDirectory() as d, zipfile.ZipFile(JAR) as z:
   src=t/f'icon{idx}.png';src.write_bytes(buildings[srcidx])
   out=GFX/f'building{idx}.png';quant(src,out,False,True);resource(f'BUILDING_{idx}',out.name)
  # Other screens: original UI portrait, sword and shield as decorative context only.
- for name,data in [('portrait',gui[12]),('sword',gui[14]),('shield',gui[15]),('location',locicons[1])]:
+ for name,data in [('portrait',gui[12]),('location',locicons[1])]:
   src=t/f'{name}.png';src.write_bytes(data)
   out=GFX/f'{name}.png';quant(src,out,False,True);resource(name.upper(),out.name)
  # Original pixel font in an efficient C array; glyphs copied from the bitmap

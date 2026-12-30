@@ -37,7 +37,7 @@ static void equal_base(unsigned level,uint32_t *xp,uint32_t *bronze){
  for(unsigned l=21;l<=level;l++){*xp=scale(*xp,1060);*bronze=scale(*bronze,1060);}
 }
 bool reward_for_win(unsigned player,unsigned monster,const char *name,Reward *r){
- if(!r||player<1||player>50||monster<1||monster>28)return false;
+ if(!r||player<1||player>50||monster<1||monster>50)return false; // above 28: zombie and mimic only
  *r=(Reward){0};
  int diff=(int)monster-(int)player;
  // Absolute rule supplied by the owner.

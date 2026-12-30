@@ -1950,7 +1950,7 @@
     {
       "level": 1,
       "hp": 100,
-      "damage": 1,
+      "damage": 10,
       "defense": 0
     },
     {

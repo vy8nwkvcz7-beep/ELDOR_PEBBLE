@@ -1,21 +1,53 @@
 #ifndef TEST_GAME_H
 #define TEST_GAME_H
 #include "balance.h"
+#define GAME_ITEMS 104
+#define GAME_SCROLLS 16
+#define GAME_SHOP_SCROLLS 12 /* the other four, the archmage's, are only won */
+#define GAME_CLOAKS 4
+#define GAME_COMBOS 30
+#define GAME_COMBO_MAX 9
+#define GAME_TURN_SECONDS 30
+enum { MOB_ZOMBIE=28, MOB_MIMIC=29, MOB_COUNT=30 }; /* 0..27: the bestiary, level = id+1 */
+enum { NO_SCROLL=-1, NO_STRIKE=0, ZONE_UP=1, ZONE_MIDDLE, ZONE_DOWN };
 typedef struct {
  uint32_t version, xp, money, rng, victories;
  uint16_t hp, enemy_hp;
  uint8_t level, opponent, equipment[8], owned[13]; /* item id+1; 104 bits owned */
+ /* since version 6; everything above is laid out as in version 5 */
+ uint8_t scrolls[GAME_SCROLLS];
+ uint8_t trail_length, trail[GAME_COMBO_MAX]; /* our latest strikes, for the super strikes */
+ uint32_t combo_seed, combo_known, clock;
+ uint16_t bleeding[3], poison[5], burning[4]; /* what the enemy still has to suffer */
+ uint8_t hint; /* the super strike shown in a fight, from one; 0: none */
+ uint8_t cloak, cloaks; /* the one worn, from one; one bit for each we have */
 } GameSave;
 typedef enum { GAME_OK, GAME_LOCKED, GAME_POOR, GAME_OWNED, GAME_MISSING, GAME_DEAD, GAME_BUSY, GAME_INVALID } GameStatus;
 typedef enum { HIT, BLOCK, DODGE } HitResult;
+typedef enum { FX_NONE, FX_HEAL, FX_POISON, FX_FIRE, FX_LIGHTNING } ScrollKind;
+typedef enum { CLOAK_POWER, CLOAK_FIRE, CLOAK_BLOOD, CLOAK_VAMPIRE } CloakKind;
+typedef struct { ScrollKind kind; uint16_t power; uint8_t ticks, tick; uint16_t price; } ScrollData;
+typedef struct { uint8_t length, zone[GAME_COMBO_MAX]; } Combo;
+typedef struct { uint8_t percent; uint16_t damage, heal; uint8_t bleeding[3]; } ComboEffect;
+/* One thing seen on the screen: a scroll, a blow, or damage that comes without a blow. */
+typedef enum { EVENT_SCROLL, EVENT_STRIKE, EVENT_AILMENT } EventKind;
 typedef struct {
- HitResult player_hit, enemy_hit;
- uint16_t player_damage,enemy_damage;
- uint32_t xp,bronze,level_bonus;
- uint8_t levels_gained;
- bool won,lost;
-} Turn;
+ uint8_t kind, mine, zone, outcome, fx, combo; /* combo: number from one, 0: an ordinary strike */
+ bool cloak; /* our cloak has done its work */
+ bool fresh; /* this super strike has just been discovered */
+ uint16_t damage, heal, hp, enemy_hp; /* health after it */
+} Event;
+typedef struct {
+ Event event[4];
+ uint8_t events, levels_gained;
+ uint32_t xp, bronze, level_bonus;
+ int8_t scroll, cloak; /* what the enemy has dropped, -1: nothing */
+ bool won, lost;
+} Round;
+extern const ScrollData game_scrolls[GAME_SCROLLS];
+extern const ComboEffect game_combo_effects[GAME_COMBOS];
 void game_init(GameSave *s,uint32_t seed);
+bool game_load(GameSave *s,const void *data,int size); /* also takes saves of version 5 */
 bool game_valid(const GameSave *s);
 unsigned game_max_hp(const GameSave *s);
 unsigned game_damage(const GameSave *s);
@@ -23,13 +55,21 @@ bool game_owned(const GameSave *s,unsigned item);
 bool game_worn(const GameSave *s,unsigned item);
 unsigned game_owned_count(const GameSave *s);
 int game_owned_at(const GameSave *s,unsigned index);
+unsigned game_scroll_kinds(const GameSave *s);
+int game_scroll_at(const GameSave *s,unsigned index);
 GameStatus game_buy(GameSave *s,unsigned item);
+GameStatus game_buy_scroll(GameSave *s,unsigned scroll);
 GameStatus game_equip(GameSave *s,unsigned item);
-unsigned game_enemy_level(unsigned id);
+bool game_cloak_owned(const GameSave *s,unsigned cloak);
+void game_wear_cloak(GameSave *s,unsigned cloak); /* or takes it off */
+unsigned game_combo_done(const GameSave *s,const Combo *c); /* its first strikes we have just made */
+unsigned game_enemy_level(const GameSave *s,unsigned id);
+MonsterStat game_enemy(const GameSave *s,unsigned id); /* zombie and mimic are as strong as we are */
 const char *game_enemy_ru(unsigned id);
-unsigned game_enemy_count(void);
 GameStatus game_begin(GameSave *s,unsigned enemy_id);
-Turn game_attack(GameSave *s);
-void game_retreat(GameSave *s);
+/* A whole turn: the scroll if any, our strike, the answer, bleeding and the like. */
+Round game_round(GameSave *s,int zone,int scroll);
+void game_combo(uint32_t seed,Combo out[GAME_COMBOS]);
+void game_rest(GameSave *s,uint32_t now); /* health comes back by a point a second */
 void game_test_restore(GameSave *s);
 #endif

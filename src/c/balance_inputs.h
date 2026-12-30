@@ -1,6 +1,6 @@
 /* Generated directly from owner-supplied monster stats and reward observations. */
 static const MonsterStat monster_levels[28] = {
- {100, 1, 0}, /* 1 */
+ {100, 10, 0}, /* 1 */
  {120, 15, 0}, /* 2 */
  {140, 20, 0}, /* 3 */
  {160, 25, 0}, /* 4 */

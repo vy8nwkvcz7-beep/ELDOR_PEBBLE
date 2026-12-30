@@ -1,6 +1,6 @@
 {
   "name": "eldor-pebble-visual",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "keywords": [
     "pebble-app"
@@ -204,21 +204,208 @@
         },
         {
           "type": "bitmap",
-          "name": "SWORD",
-          "file": "gfx/sword.png",
-          "memoryFormat": "8Bit"
-        },
-        {
-          "type": "bitmap",
-          "name": "SHIELD",
-          "file": "gfx/shield.png",
-          "memoryFormat": "8Bit"
-        },
-        {
-          "type": "bitmap",
           "name": "LOCATION",
           "file": "gfx/location.png",
           "memoryFormat": "8Bit"
+        },
+        {
+          "type": "raw",
+          "name": "NAMES",
+          "file": "names.bin"
+        },
+        {
+          "type": "bitmap",
+          "name": "ARENA_0",
+          "file": "gfx/arena_0.png",
+          "memoryFormat": "SmallestPalette",
+          "storageFormat": "png"
+        },
+        {
+          "type": "bitmap",
+          "name": "ARENA_1",
+          "file": "gfx/arena_1.png",
+          "memoryFormat": "SmallestPalette",
+          "storageFormat": "png"
+        },
+        {
+          "type": "bitmap",
+          "name": "BEAST_ICONS",
+          "file": "gfx/beast_icons.png",
+          "memoryFormat": "8Bit",
+          "storageFormat": "png"
+        },
+        {
+          "type": "bitmap",
+          "name": "ITEM_ICONS_0",
+          "file": "gfx/item_icons_0.png",
+          "memoryFormat": "8Bit",
+          "storageFormat": "png"
+        },
+        {
+          "type": "bitmap",
+          "name": "ITEM_ICONS_1",
+          "file": "gfx/item_icons_1.png",
+          "memoryFormat": "8Bit",
+          "storageFormat": "png"
+        },
+        {
+          "type": "bitmap",
+          "name": "ITEM_ICONS_2",
+          "file": "gfx/item_icons_2.png",
+          "memoryFormat": "8Bit",
+          "storageFormat": "png"
+        },
+        {
+          "type": "bitmap",
+          "name": "ITEM_ICONS_3",
+          "file": "gfx/item_icons_3.png",
+          "memoryFormat": "8Bit",
+          "storageFormat": "png"
+        },
+        {
+          "type": "bitmap",
+          "name": "ITEM_ICONS_4",
+          "file": "gfx/item_icons_4.png",
+          "memoryFormat": "8Bit",
+          "storageFormat": "png"
+        },
+        {
+          "type": "bitmap",
+          "name": "ITEM_ICONS_5",
+          "file": "gfx/item_icons_5.png",
+          "memoryFormat": "8Bit",
+          "storageFormat": "png"
+        },
+        {
+          "type": "bitmap",
+          "name": "ITEM_ICONS_6",
+          "file": "gfx/item_icons_6.png",
+          "memoryFormat": "8Bit",
+          "storageFormat": "png"
+        },
+        {
+          "type": "bitmap",
+          "name": "ITEM_ICONS_7",
+          "file": "gfx/item_icons_7.png",
+          "memoryFormat": "8Bit",
+          "storageFormat": "png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SCROLL_ICONS",
+          "file": "gfx/scroll_icons.png",
+          "memoryFormat": "8Bit",
+          "storageFormat": "png"
+        },
+        {
+          "type": "bitmap",
+          "name": "CLOAK_ICONS",
+          "file": "gfx/cloak_icons.png",
+          "memoryFormat": "8Bit",
+          "storageFormat": "png"
+        },
+        {
+          "type": "bitmap",
+          "name": "COINS",
+          "file": "gfx/coins.png",
+          "memoryFormat": "8Bit",
+          "storageFormat": "png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SIGNS",
+          "file": "gfx/signs.png",
+          "memoryFormat": "8Bit",
+          "storageFormat": "png"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURES",
+          "file": "figures.bin"
+        },
+        {
+          "type": "bitmap",
+          "name": "HEAD",
+          "file": "gfx/head.png",
+          "memoryFormat": "SmallestPalette",
+          "storageFormat": "png"
+        },
+        {
+          "type": "bitmap",
+          "name": "FOOT",
+          "file": "gfx/foot.png",
+          "memoryFormat": "SmallestPalette",
+          "storageFormat": "png"
+        },
+        {
+          "type": "bitmap",
+          "name": "BAR",
+          "file": "gfx/bar.png",
+          "memoryFormat": "SmallestPalette",
+          "storageFormat": "png"
+        },
+        {
+          "type": "bitmap",
+          "name": "BAR_FILL",
+          "file": "gfx/bar_fill.png",
+          "memoryFormat": "SmallestPalette",
+          "storageFormat": "png"
+        },
+        {
+          "type": "bitmap",
+          "name": "HEART",
+          "file": "gfx/heart.png",
+          "memoryFormat": "SmallestPalette",
+          "storageFormat": "png"
+        },
+        {
+          "type": "bitmap",
+          "name": "BAND",
+          "file": "gfx/band.png",
+          "memoryFormat": "SmallestPalette",
+          "storageFormat": "png"
+        },
+        {
+          "type": "bitmap",
+          "name": "POPUP_TOP",
+          "file": "gfx/popup_top.png",
+          "memoryFormat": "SmallestPalette",
+          "storageFormat": "png"
+        },
+        {
+          "type": "bitmap",
+          "name": "POPUP_BOTTOM",
+          "file": "gfx/popup_bottom.png",
+          "memoryFormat": "SmallestPalette",
+          "storageFormat": "png"
+        },
+        {
+          "type": "bitmap",
+          "name": "POPUP_LEFT",
+          "file": "gfx/popup_left.png",
+          "memoryFormat": "SmallestPalette",
+          "storageFormat": "png"
+        },
+        {
+          "type": "bitmap",
+          "name": "POPUP_RIGHT",
+          "file": "gfx/popup_right.png",
+          "memoryFormat": "SmallestPalette",
+          "storageFormat": "png"
+        },
+        {
+          "type": "bitmap",
+          "name": "MENU_ON",
+          "file": "gfx/menu_on.png",
+          "memoryFormat": "SmallestPalette",
+          "storageFormat": "png"
+        },
+        {
+          "type": "bitmap",
+          "name": "MENU_OFF",
+          "file": "gfx/menu_off.png",
+          "memoryFormat": "SmallestPalette",
+          "storageFormat": "png"
         }
       ]
     }

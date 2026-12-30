@@ -12,6 +12,8 @@ int main(void){
  check(3,3,"Скелет",12,47);check(3,3,"Зомби",8,10);
  check(19,18,NULL,57,209);check(19,19,NULL,69,248);check(19,20,NULL,83,291);
  for(unsigned p=6;p<=50;p++)for(unsigned m=1;m<=28&&m+5<=p;m++)check(p,m,NULL,0,0);
+ Reward last={0},next;for(unsigned l=20;l<=50;l++){assert(reward_for_win(l,l,NULL,&next)&&next.xp>last.xp&&next.bronze>last.bronze);last=next;}
+ assert(!reward_for_win(50,51,NULL,&next));
  MonsterStat s;assert(monster_stat(27,&s)&&s.hp==1520&&s.damage==275&&s.defense==0);
  assert(!monster_stat(29,&s));
  assert(player_base_hp(1)==100&&player_base_hp(2)==120&&player_base_hp(3)==140&&player_base_hp(4)==160&&player_base_hp(19)==460);

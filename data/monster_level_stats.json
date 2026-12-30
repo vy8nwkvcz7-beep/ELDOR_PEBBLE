@@ -1,5 +1,5 @@
 [
-  {"level":1,"hp":100,"damage":1,"defense":0},
+  {"level":1,"hp":100,"damage":10,"defense":0},
   {"level":2,"hp":120,"damage":15,"defense":0},
   {"level":3,"hp":140,"damage":20,"defense":0},
   {"level":4,"hp":160,"damage":25,"defense":0},

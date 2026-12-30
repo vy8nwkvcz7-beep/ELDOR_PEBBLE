@@ -1,0 +1,19 @@
+/* Written by tools/import_battle.py. */
+#ifndef FIGURE_IDS_H
+#define FIGURE_IDS_H
+enum { FIG_SPLIT = 32 };
+enum {
+ FIGURE_BEAST_0 = 0,
+ FIGURE_BODY = 29,
+ FIGURE_BODY_ARMED = 30,
+ FIGURE_HAIR = 31,
+ FIGURE_GEAR_0 = 32,
+ FIGURE_CLOAK_0 = 240,
+ FIGURE_SUPER = 248,
+ FIGURE_FX_1 = 249,
+ FIGURE_FX_2 = 250,
+ FIGURE_FX_3 = 251,
+ FIGURE_FX_4 = 252,
+ FIGURE_SELECTOR = 253,
+};
+#endif
