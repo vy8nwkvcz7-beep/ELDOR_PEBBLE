@@ -75,6 +75,7 @@ with tempfile.TemporaryDirectory() as d, zipfile.ZipFile(JAR) as z:
  # From screenshots: tavern, square, school, forge, sultanate, arena, shop, junk dealer, barber, temple, bestiary.
  order=(8,11,12,10,0,1,2,3,14,4,5)
  for idx,srcidx in enumerate(order):
+  if idx in (1,5):continue # town square and arena: not in the offline city
   src=t/f'icon{idx}.png';src.write_bytes(buildings[srcidx])
   out=GFX/f'building{idx}.png';quant(src,out,False,True);resource(f'BUILDING_{idx}',out.name)
  # Other screens: original UI portrait, sword and shield as decorative context only.

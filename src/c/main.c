@@ -12,7 +12,7 @@
 #define GAME_SAVE_KEY 0x4755
 #define LANGUAGE_KEY 0x4c41
 #define HOLD_MS 500
-#define N_BUILDINGS 11
+#define N_BUILDINGS BUILDING_COUNT
 #define VISIBLE 4
 static Window *window;
 static Layer *canvas;
@@ -33,8 +33,8 @@ static void save_game(void){save_failed=persist_write_data(GAME_SAVE_KEY,&game,s
 static const uint32_t tid[6]={RESOURCE_ID_TAB_PART_0,RESOURCE_ID_TAB_PART_1,RESOURCE_ID_TAB_PART_2,
  RESOURCE_ID_TAB_PART_3,RESOURCE_ID_TAB_PART_4,RESOURCE_ID_TAB_PART_5};
 static const uint32_t bid[N_BUILDINGS]={
- RESOURCE_ID_BUILDING_0,RESOURCE_ID_BUILDING_1,RESOURCE_ID_BUILDING_2,RESOURCE_ID_BUILDING_3,
- RESOURCE_ID_BUILDING_4,RESOURCE_ID_BUILDING_5,RESOURCE_ID_BUILDING_6,RESOURCE_ID_BUILDING_7,
+ RESOURCE_ID_BUILDING_0,RESOURCE_ID_BUILDING_2,RESOURCE_ID_BUILDING_3,
+ RESOURCE_ID_BUILDING_4,RESOURCE_ID_BUILDING_6,RESOURCE_ID_BUILDING_7,
  RESOURCE_ID_BUILDING_8,RESOURCE_ID_BUILDING_9,RESOURCE_ID_BUILDING_10
 };
 static const uint32_t oid[10]={RESOURCE_ID_ORN_24,RESOURCE_ID_ORN_25,RESOURCE_ID_ORN_26,RESOURCE_ID_ORN_27,RESOURCE_ID_ORN_28,
@@ -236,7 +236,7 @@ static void item_detail(GContext *c){
  footer(c,t->back);
 }
 static void bestiary_page(GContext *c){
- const GameText *t=gt();text_at(c,locales[language].buildings[10],14,34,172,true);
+ const GameText *t=gt();text_at(c,locales[language].buildings[BESTIARY_HOUSE],14,34,172,true);
  unsigned n=game_enemy_count();
  for(int i=0;i<4&&enemy_first+i<(int)n;i++){
   int id=enemy_first+i;char b[48];snprintf(b,sizeof(b),"%s %u",t->level,game_enemy_level(id));
@@ -284,7 +284,7 @@ static void result_page(GContext *c){
 static void building_info(GContext *c){
  const GameText *t=gt();bmp(c,buildings[selected],86,42);
  wrapped(c,locales[language].buildings[selected],15,76,170,2);
- if(selected==9){hooks(c,130);text_at(c,t->test_heal,24,143,151,true);footer(c,t->back);}
+ if(selected==TEMPLE){hooks(c,130);text_at(c,t->test_heal,24,143,151,true);footer(c,t->back);}
  else{wrapped(c,t->unavailable,15,125,170,2);footer(c,t->back);}
 }
 static void draw(Layer *layer,GContext *c){
@@ -358,7 +358,7 @@ static void ok(ClickRecognizerRef r,void *c){
  switch(screen){
  case RESULT:screen=after_result;break;
  case BUILDING_INFO:
-  if(selected==9){game_test_restore(&game);save_game();result(t->test_healed,LIST,false);}else screen=LIST;
+  if(selected==TEMPLE){game_test_restore(&game);save_game();result(t->test_healed,LIST,false);}else screen=LIST;
   break;
  case SHOP_CATEGORIES:item_cursor=item_first=0;screen=SHOP_LIST;break;
  case SHOP_LIST:item_id=item_cursor*8+shop_cat;from_shop=true;screen=ITEM_DETAIL;break;
@@ -381,7 +381,7 @@ static void ok(ClickRecognizerRef r,void *c){
   break;
  case LIST:
   if(tab==SETTINGS){language=(Language)language_cursor;save_status=persist_write_int(LANGUAGE_KEY,(int32_t)language)==(status_t)sizeof(int32_t)?1:2;}
-  else if(tab==BUILDINGS){screen=selected==6?SHOP_CATEGORIES:selected==10?BESTIARY:BUILDING_INFO;}
+  else if(tab==BUILDINGS){screen=selected==SHOP?SHOP_CATEGORIES:selected==BESTIARY_HOUSE?BESTIARY:BUILDING_INFO;}
   else if(tab==INVENTORY){int id=game_owned_at(&game,inv_cursor);if(id>=0){item_id=id;from_shop=false;screen=ITEM_DETAIL;}}
   break;
  }
@@ -411,7 +411,7 @@ static void load(Window *w){
 static void unload(Window *w){(void)w;layer_destroy(canvas);canvas=NULL;}
 int main(void){
  if(persist_read_data(GAME_SAVE_KEY,&game,sizeof(game))!=(int)sizeof(game)||!game_valid(&game)){game_init(&game,(uint32_t)time(NULL));save_game();}
- if(game.opponent){screen=BATTLE;selected=10;first=7;enemy_cursor=game.opponent-1;}
+ if(game.opponent){screen=BATTLE;selected=BESTIARY_HOUSE;first=N_BUILDINGS-VISIBLE;enemy_cursor=game.opponent-1;}
 
  if(persist_exists(LANGUAGE_KEY)){
   int32_t stored=persist_read_int(LANGUAGE_KEY);
