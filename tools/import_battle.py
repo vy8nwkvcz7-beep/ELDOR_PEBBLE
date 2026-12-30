@@ -216,7 +216,7 @@ def beast(k, i):
     while True:         # the biggest give up more in-between pictures: the watch has little memory
         kept = {f for a in range(8) for f, _ in quicken(anim(p[3 + a]), least)}
         parts = {q[0] for f in kept for l in range(4) if f + l < len(layered) for q in layered[f + l]}
-        if sum(sp[q][2] * sp[q][3] for q in parts) <= 32000 or least >= 900: break
+        if sum(sp[q][2] * sp[q][3] for q in parts) <= (32000 if k < 19 else 25000) or least >= 900: break
         least += 20
     anims, order = [], []
     for a in range(8):
