@@ -33,7 +33,7 @@
 static Window *window;
 static Layer *canvas;
 static GBitmap *tab_parts[6],*pillar[2],*rivets,*orn[10],*head,*foot,*coins;
-static GBitmap *city,*buildings[N_BUILDINGS],*location;
+static GBitmap *city,*buildings[N_BUILDINGS];
 static GBitmap *beast_icons,*band,*popup_box[4],*menu_on,*menu_off;
 static GBitmap *room,*bonuses,*sword,*long_xp,*long_hp,*arena,*bar_box,*bar_fill,*heart,*signs;
 static Tab tab=BUILDINGS;
@@ -264,7 +264,6 @@ static void sort_pictures(void){
  bool clothes=lists&&tab==INVENTORY&&!inv_things,hero=lists&&tab==CHARACTER;
  want(&city,RESOURCE_ID_CITY,lists&&tab==BUILDINGS);
  for(int i=0;i<N_BUILDINGS;i++)want(&buildings[i],bid[i],(lists&&tab==BUILDINGS)||(screen==BUILDING_INFO&&i==selected));
- want(&location,RESOURCE_ID_LOCATION,lists&&tab==LOCATIONS);
  want(&beast_icons,RESOURCE_ID_BEAST_ICONS,screen==BESTIARY);
  if(!pack&&screen!=SHOP_LIST&&screen!=SPOILS&&!(lists&&tab==INVENTORY))things_drop();
  want(&room,RESOURCE_ID_ROOM,clothes||hero);want(&bonuses,RESOURCE_ID_BONUSES,hero);want(&sword,RESOURCE_ID_SWORD,hero);
@@ -455,7 +454,7 @@ static void rail(GContext *c,int y,int h,int at,int count){
  int knob=y+7+(count>1?at*(h-30)/(count-1):0);
  bmp(c,orn[7],182,knob);bmp(c,orn[9],182,knob+5);bmp(c,orn[8],182,knob+11);
 }
-/* Keep all 5 tabs visible at 200px. Active labels are never abbreviated.
+/* Keep all 4 tabs visible at 200px. Active labels are never abbreviated.
    Expand inactive names whenever the selected language leaves room. */
 static void title_strip(GContext *c){
  const Strings *t=&locales[language];
@@ -466,7 +465,7 @@ static void title_strip(GContext *c){
   widths[i]=text_width(label[i])+5;
   total+=widths[i];
  }
- const int priority[TAB_COUNT]={SETTINGS,BUILDINGS,CHARACTER,INVENTORY,LOCATIONS};
+ const int priority[TAB_COUNT]={SETTINGS,BUILDINGS,CHARACTER,INVENTORY};
  for(int j=0;j<TAB_COUNT;j++){
   int i=priority[j];
   if(i==tab)continue;
@@ -913,8 +912,7 @@ static void draw(Layer *layer,GContext *c){
    rail(c,59,162,selected,N_BUILDINGS);
   }else if(tab==SETTINGS)draw_settings(c,t);
   else if(tab==CHARACTER)character_page(c);
-  else if(tab==INVENTORY)inventory_page(c);
-  else {bmp(c,location,86,76);text_at(c,gt()->locations_wait,15,120,170,true);hint(c,gt()->offline);}
+  else inventory_page(c);
  }
  if(menu_open)menu_window(c);
  if(popup)popup_window(c);

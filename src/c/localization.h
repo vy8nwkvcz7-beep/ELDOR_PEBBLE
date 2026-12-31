@@ -2,7 +2,7 @@
 #define ELDOR_LOCALIZATION_H
 
 typedef enum { ENGLISH=0, RUSSIAN=1, UKRAINIAN=2, LANGUAGE_COUNT=3 } Language;
-typedef enum { BUILDINGS=0, CHARACTER, INVENTORY, LOCATIONS, SETTINGS, TAB_COUNT } Tab;
+typedef enum { BUILDINGS=0, CHARACTER, INVENTORY, SETTINGS, TAB_COUNT } Tab;
 
 /* The offline city has no town square and no arena: both need other players. */
 typedef enum { TAVERN=0, SCHOOL, SMITHY, SULTANATE, SHOP, JUNK_DEALER, BARBER, TEMPLE, BESTIARY_HOUSE, BUILDING_COUNT } Building;
@@ -22,22 +22,22 @@ typedef struct {
 /* All interface strings are centralized here. */
 static const Strings locales[LANGUAGE_COUNT]={
  {
-  {"Buildings","Character","Inventory","Locations","Settings"},
-  {"Bldgs","Char.","Inv.","Loc.","Set."},
+  {"Buildings","Character","Inventory","Settings"},
+  {"Bldgs","Char.","Inv.","Set."},
   {"Tavern \"Quiet Oasis\"","Combat School","Smithy",
    "Sultanate","Old Hem's Shop","Junk Dealer Kum","Barber","Temple","Bestiary"},
   "No data","OK / Back","Language","OK - select","Saved","Not saved"
  },
  {
-  {"Здания","Персонаж","Инвентарь","Локации","Настройки"},
-  {"Зд.","Перс.","Инв.","Лок.","Настр."},
+  {"Здания","Персонаж","Инвентарь","Настройки"},
+  {"Зд.","Перс.","Инв.","Настр."},
   {"Таверна \"Тихий оазис\"","Школа боя","Кузница",
    "Султанат","Лавка старого Хэма","Старьевщик Кум","Цирюльня","Храм","Бестиарий"},
   "Нет данных","OK / Назад","Язык","OK - выбрать","Сохранено","Не сохранено"
  },
  {
-  {"Будівлі","Персонаж","Інвентар","Локації","Налаштування"},
-  {"Буд.","Перс.","Інв.","Лок.","Нал."},
+  {"Будівлі","Персонаж","Інвентар","Налаштування"},
+  {"Буд.","Перс.","Інв.","Нал."},
   {"Таверна \"Тихий оазис\"","Школа бою","Кузня",
    "Султанат","Крамниця старого Хема","Лахмітник Кум","Цирульня","Храм","Бестіарій"},
   "Немає даних","OK / Назад","Мова","OK - обрати","Збережено","Не збережено"

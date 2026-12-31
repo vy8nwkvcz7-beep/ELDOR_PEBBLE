@@ -25,7 +25,6 @@ def resource(name,png):
  resources.append({'type':'bitmap','name':name,'file':'gfx/'+png,'memoryFormat':'8Bit'})
 with tempfile.TemporaryDirectory() as d, zipfile.ZipFile(JAR) as z:
  t=Path(d);gui=unpak(z,'gui');city=unpak(z,'loc_menu_top2');buildings=unpak(z,'icons_buildings')
- locicons=unpak(z,'icons_locates')
  for name,data in [('skin',gui[10]),('tabs',gui[8]),('font',gui[0]),('city_sheet',city[0])]:
   (t/(name+'.png')).write_bytes(data)
  palette=t/'palette.png'
@@ -78,10 +77,6 @@ with tempfile.TemporaryDirectory() as d, zipfile.ZipFile(JAR) as z:
   if idx in (1,5):continue # town square and arena: not in the offline city
   src=t/f'icon{idx}.png';src.write_bytes(buildings[srcidx])
   out=GFX/f'building{idx}.png';quant(src,out,False,True);resource(f'BUILDING_{idx}',out.name)
- # Other screens: the sign of the locations.
- for name,data in [('location',locicons[1])]:
-  src=t/f'{name}.png';src.write_bytes(data)
-  out=GFX/f'{name}.png';quant(src,out,False,True);resource(name.upper(),out.name)
  # Original pixel font in an efficient C array; glyphs copied from the bitmap
  # and aligned using the original game's own per-character vertical offsets.
  mask=subprocess.check_output(['magick',str(t/'font.png'),'-alpha','extract','-depth','8','gray:-'])

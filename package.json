@@ -1,6 +1,6 @@
 {
   "name": "eldor-pebble-visual",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "private": true,
   "keywords": [
     "pebble-app"
@@ -194,12 +194,6 @@
           "type": "bitmap",
           "name": "BUILDING_10",
           "file": "gfx/building10.png",
-          "memoryFormat": "8Bit"
-        },
-        {
-          "type": "bitmap",
-          "name": "LOCATION",
-          "file": "gfx/location.png",
           "memoryFormat": "8Bit"
         },
         {
