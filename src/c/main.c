@@ -27,8 +27,9 @@
 #define SECTIONS 10 /* eight kinds of items, elixirs and scrolls */
 #define ELIXIR_SECTION 8
 #define SCROLL_SECTION 9
-#define HERO_X 2
-#define HERO_PANE 50 /* what the hero takes from the list of his clothes */
+#define ROOM_WIDTH 63
+#define HERO_X (-4)
+#define HERO_PANE 63 /* what the hero takes from the list of his clothes */
 static Window *window;
 static Layer *canvas;
 static GBitmap *tab_parts[6],*pillar[2],*rivets,*orn[10],*head,*foot,*coins;
@@ -546,11 +547,14 @@ static void row_plate(GContext *c,int y,bool active){
  tile(c,orn[4],17+l,y+4,4,h>8?h-8:1);bmp(c,orn[0],15+l,y-2);bmp(c,orn[1],15+l,y+26);
  tile(c,orn[4],177,y+4,4,h>8?h-8:1);bmp(c,orn[2],175,y-2);bmp(c,orn[3],175,y+26);
 }
-/* the hero in what he wears stands before the wall */
+/* The hero in what he wears stands before the wall. He comes last, so that a long blade or a wide
+   shield lies over the frame and is not cut off. */
 static void hero_pane(GContext *c){
- GColor gold=GColorFromHEX(0xAAAA55);
- bmp(c,room,12,29);clip_top=29;clip_bottom=141;hold(c);hero_draw(0,HERO_X,137,false);release(c);clip_top=0;clip_bottom=HEIGHT;
- tile(c,pillar[0],0,29,12,194);rect(c,64,29,120,194,GColorBlack);rect(c,12,141,52,2,gold);rect(c,64,29,2,114,gold);
+ GColor gold=GColorFromHEX(0xAAAA55);int right=12+ROOM_WIDTH;
+ rect(c,right,29,184-right,194,GColorBlack);bmp(c,room,12,29);
+ rect(c,12,141,ROOM_WIDTH,2,gold);rect(c,right,29,2,114,gold);
+ hold(c);hero_draw(0,HERO_X,137,false);release(c);
+ tile(c,pillar[0],0,29,12,194);
 }
 static void long_bar(GContext *c,const GBitmap *b,unsigned val,unsigned max,int y){
  int end=max?(int)(16+144u*(val<max?val:max)/max):16;char s[32];
@@ -559,19 +563,19 @@ static void long_bar(GContext *c,const GBitmap *b,unsigned val,unsigned max,int 
  snprintf(s,sizeof(s),"%u / %u",val,max);text_over(c,s,20,y+7,160,GColorWhite);
 }
 static void side_line(GContext *c,const char *label,const char *value,int y){
- text_at(c,label,72,y,70,false);text_at(c,value,184-text_width(value),y,112,false);
+ text_at(c,label,82,y,60,false);text_at(c,value,184-text_width(value),y,112,false);
 }
 static void character_page(GContext *c){
  const GameText *t=gt();char b[48];
  uint32_t left=game_effect_left(&game,(uint32_t)time(NULL));
  hero_pane(c);tile(c,pillar[1],188,29,12,194);
  snprintf(b,sizeof(b),"%u",game.level);side_line(c,t->level,b,35);
- bmp(c,sword,71,54);if(game.effect[ELIXIR_POWER])ink=GColorGreen;
- snprintf(b,sizeof(b),"%u",game_damage(&game));text_at(c,b,90,55,90,false);ink=GColorWhite;
- money_at(c,game.money,71,75,0,false);
+ bmp(c,sword,81,54);if(game.effect[ELIXIR_POWER])ink=GColorGreen;
+ snprintf(b,sizeof(b),"%u",game_damage(&game));text_at(c,b,100,55,80,false);ink=GColorWhite;
+ money_at(c,game.money,81,75,0,false);
  if(left){ /* the time of the bonus that ends first, as in the original, and all their signs */
   snprintf(b,sizeof(b),"%u:%02u:%02u",(unsigned)(left/3600),(unsigned)(left/60%60),(unsigned)(left%60));side_line(c,t->bonus,b,98);
-  for(int i=0,x=72;i<GAME_ELIXIR_KINDS;i++)if(game.effect[i]){icon(c,bonuses,i,13,x,116);x+=15;}
+  for(int i=0,x=82;i<GAME_ELIXIR_KINDS;i++)if(game.effect[i]){icon(c,bonuses,i,13,x,116);x+=15;}
  }
  const EldorLevelData *l=&ELDOR_LEVEL_DATA[game.level-1];
  long_bar(c,long_xp,game.xp-l->exp_min,l->exp_max-l->exp_min,143);
@@ -604,16 +608,19 @@ static void inventory_page(GContext *c){
  if(!n)text_at(c,t->inventory_empty,15+l,118,170-l,true);
  row_left=l;
  for(int i=0;i<5&&inv_first+i<n;i++){
-  int j=inv_first+i,y=36+i*ROW,id;RowKind kind=inventory_row(j,&id);char b[32];
+  int j=inv_first+i,y=36+i*ROW,id;RowKind kind=inventory_row(j,&id);char b[80];
   row_plate(c,y,j==inv_cursor);
   if(kind==ROW_SCROLL){scroll_row(c,id,y);continue;}
   if(kind==ROW_ELIXIR){stack_row(c,ICON_ELIXIRS+id,elixir_name((unsigned)id),game.elixirs[id],y);continue;}
   bool worn=kind==ROW_CLOAK?game.cloak==id+1:game_worn(&game,(unsigned)id);
   thing_icon(c,kind==ROW_CLOAK?ICON_CLOAKS+id:id,25+l,y+1);
   if(worn)ink=GColorLightGray; /* the original dims what is worn */
-  name_at(c,kind==ROW_CLOAK?cloak_name((unsigned)id):item_name((unsigned)id),56+l,y+1,118-l,j==inv_cursor);
-  if(kind==ROW_CLOAK)b[0]=0;else snprintf(b,sizeof(b),"%s %u",t->level,ELDOR_ITEMS[id].required_level);
-  text_at(c,worn?t->equipped:b,56+l,y+16,118-l,false);ink=GColorWhite;
+  /* the kind of the thing goes to the second line: the first is short beside the hero */
+  const char *name=kind==ROW_CLOAK?cloak_name((unsigned)id):item_name((unsigned)id),*last=kind==ROW_CLOAK?strchr(name,' '):strrchr(name,' ');
+  snprintf(b,sizeof(b),"%s",name);if(last)b[last-name]=0;
+  name_at(c,b,56+l,y+1,118-l,j==inv_cursor);
+  if(last)name_at(c,last+1,56+l,y+16,118-l,j==inv_cursor);
+  ink=GColorWhite;
  }
  row_left=0;
  if(n)rail(c,34,172,inv_cursor,n);

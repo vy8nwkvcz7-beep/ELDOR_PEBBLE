@@ -292,7 +292,7 @@ media.append({'type': 'raw', 'name': 'ICONS', 'file': 'icons.bin'})
 icons = unpak('icons_bonuses'); strip('BONUSES', icons[1:5], 13)     # of the elixirs, in the same order
 # the wall behind the hero in the inventory and on the character's page
 im = Image.open(io.BytesIO(unpak('gui')[28])).convert('RGB')
-save('ROOM', convert(im.crop((5, 15, 57, 127)), 12, 5))
+save('ROOM', convert(im.crop((0, 15, 63, 127)), 12, 5))
 strip('COINS', unpak('icons_shop')[:3], 12, plain)
 signs = [x for x in unpak('battle_gui') if x[1:4] == b'PNG' and struct.unpack('>I', x[16:20])[0] == 13]
 strip('SIGNS', signs[:3], 13)          # bleeding, poison, fire
