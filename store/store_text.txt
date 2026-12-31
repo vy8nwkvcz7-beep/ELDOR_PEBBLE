@@ -1,0 +1,23 @@
+APP NAME
+Eldor Offline
+
+CATEGORY
+Games
+
+DESCRIPTION
+Eldor Offline is a single-player version of the mobile RPG Eldor for Pebble Time 2. It needs no internet and no phone: all progress is kept on the watch.
+
+- 28 monsters in the bestiary, from the Rat to the Red Dragon, plus the Zombie and the Mimic, which are always your level
+- Turn-based fights: strike high, middle or low, use scrolls from your backpack
+- 30 super strikes to discover, different for every hero
+- 13 sets of armour and weapons, shown on your hero
+- Elixirs, scrolls and cloaks
+- 50 levels
+- English, Russian and Ukrainian (Settings tab)
+
+Controls: Up and Down choose, Select confirms, Back returns. Hold Up or Down to switch tabs.
+
+Офлайн-версия RPG «Элдор» для Pebble Time 2: бестиарий, бои с суперударами, лавка, эликсиры и свитки. Интернет и телефон не нужны. Русский язык включается на вкладке Settings.
+
+RELEASE NOTES
+First public release.
