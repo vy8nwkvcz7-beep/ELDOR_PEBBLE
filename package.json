@@ -1,6 +1,6 @@
 {
   "name": "eldor-pebble-visual",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
   "keywords": [
     "pebble-app"
@@ -198,12 +198,6 @@
         },
         {
           "type": "bitmap",
-          "name": "PORTRAIT",
-          "file": "gfx/portrait.png",
-          "memoryFormat": "8Bit"
-        },
-        {
-          "type": "bitmap",
           "name": "LOCATION",
           "file": "gfx/location.png",
           "memoryFormat": "8Bit"
@@ -235,73 +229,22 @@
           "storageFormat": "png"
         },
         {
+          "type": "raw",
+          "name": "ICONS",
+          "file": "icons.bin"
+        },
+        {
           "type": "bitmap",
-          "name": "ITEM_ICONS_0",
-          "file": "gfx/item_icons_0.png",
+          "name": "BONUSES",
+          "file": "gfx/bonuses.png",
           "memoryFormat": "8Bit",
           "storageFormat": "png"
         },
         {
           "type": "bitmap",
-          "name": "ITEM_ICONS_1",
-          "file": "gfx/item_icons_1.png",
-          "memoryFormat": "8Bit",
-          "storageFormat": "png"
-        },
-        {
-          "type": "bitmap",
-          "name": "ITEM_ICONS_2",
-          "file": "gfx/item_icons_2.png",
-          "memoryFormat": "8Bit",
-          "storageFormat": "png"
-        },
-        {
-          "type": "bitmap",
-          "name": "ITEM_ICONS_3",
-          "file": "gfx/item_icons_3.png",
-          "memoryFormat": "8Bit",
-          "storageFormat": "png"
-        },
-        {
-          "type": "bitmap",
-          "name": "ITEM_ICONS_4",
-          "file": "gfx/item_icons_4.png",
-          "memoryFormat": "8Bit",
-          "storageFormat": "png"
-        },
-        {
-          "type": "bitmap",
-          "name": "ITEM_ICONS_5",
-          "file": "gfx/item_icons_5.png",
-          "memoryFormat": "8Bit",
-          "storageFormat": "png"
-        },
-        {
-          "type": "bitmap",
-          "name": "ITEM_ICONS_6",
-          "file": "gfx/item_icons_6.png",
-          "memoryFormat": "8Bit",
-          "storageFormat": "png"
-        },
-        {
-          "type": "bitmap",
-          "name": "ITEM_ICONS_7",
-          "file": "gfx/item_icons_7.png",
-          "memoryFormat": "8Bit",
-          "storageFormat": "png"
-        },
-        {
-          "type": "bitmap",
-          "name": "SCROLL_ICONS",
-          "file": "gfx/scroll_icons.png",
-          "memoryFormat": "8Bit",
-          "storageFormat": "png"
-        },
-        {
-          "type": "bitmap",
-          "name": "CLOAK_ICONS",
-          "file": "gfx/cloak_icons.png",
-          "memoryFormat": "8Bit",
+          "name": "ROOM",
+          "file": "gfx/room.png",
+          "memoryFormat": "SmallestPalette",
           "storageFormat": "png"
         },
         {
@@ -355,6 +298,27 @@
           "type": "bitmap",
           "name": "HEART",
           "file": "gfx/heart.png",
+          "memoryFormat": "SmallestPalette",
+          "storageFormat": "png"
+        },
+        {
+          "type": "bitmap",
+          "name": "LONG_XP",
+          "file": "gfx/long_xp.png",
+          "memoryFormat": "SmallestPalette",
+          "storageFormat": "png"
+        },
+        {
+          "type": "bitmap",
+          "name": "LONG_HP",
+          "file": "gfx/long_hp.png",
+          "memoryFormat": "SmallestPalette",
+          "storageFormat": "png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SWORD",
+          "file": "gfx/sword.png",
           "memoryFormat": "SmallestPalette",
           "storageFormat": "png"
         },

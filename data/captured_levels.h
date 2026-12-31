@@ -1,9 +1,15 @@
 #ifndef ELDOR_CAPTURED_LEVELS_H
 #define ELDOR_CAPTURED_LEVELS_H
 #include <stdint.h>
+#ifndef SHARED_TABLES
+#define SHARED_TABLES static
+#endif
 typedef struct { uint32_t exp_min, exp_max; int32_t base_hp, observed_reward_copper; } EldorLevelData;
 /* Index 0 corresponds to level 1; -1 means unknown. */
-static const EldorLevelData ELDOR_LEVEL_DATA[50] = {
+#ifdef TABLES_ELSEWHERE
+extern const EldorLevelData ELDOR_LEVEL_DATA[50];
+#else
+SHARED_TABLES const EldorLevelData ELDOR_LEVEL_DATA[50] = {
  {0u, 100u, 100, 500}, /* 1 */
  {100u, 250u, 120, 500}, /* 2 */
  {250u, 470u, 140, 500}, /* 3 */
@@ -55,4 +61,5 @@ static const EldorLevelData ELDOR_LEVEL_DATA[50] = {
  {8214000u, 9087000u, -1, -1}, /* 49 */
  {9087000u, 9999999u, -1, -1}, /* 50 */
 };
+#endif
 #endif

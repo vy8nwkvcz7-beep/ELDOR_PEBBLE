@@ -8,7 +8,7 @@ g = runpy.run_path(str(Path(__file__).with_name('import_battle.py')))
 convert, media, ROOT, GFX, unpak, sprites = (g[k] for k in ('convert', 'media', 'ROOT', 'GFX', 'unpak', 'sprites'))
 import io
 S = lambda n: Image.open(ROOT / 'tools' / 'screens' / (n + '.png')).convert('RGB')
-bat, hit, hit2, card, win, menu = map(S, ('bat', 'hit1', 'hit2', 'card', 'w1', 'menu'))
+bat, hit, hit2, card, win, menu, char = map(S, ('bat', 'hit1', 'hit2', 'card', 'w1', 'menu', 'character'))
 media.clear()
 def save(name, im, pal=True, dither=0):
     p = 'gfx/%s.png' % name.lower(); convert(im, 16 if pal else 64, dither).save(ROOT / 'resources' / p, optimize=True)
@@ -30,6 +30,18 @@ empty = stretched(hit2, (130, 221, 222, 238), 213, 5)
 full = bat.crop((26, 221, 27, 238))
 save('BAR', empty); save('BAR_FILL', full.resize((8, 17), 0))
 save('HEART', bat.crop((112, 221, 129, 238)))
+def long_bar(name, top):
+    """The character's bar without its figures: full above, empty below. The ends are mirrored, the middle is one column."""
+    im = Image.new('RGB', (176, 58))
+    for y, end, col in ((0, char.crop((18, top, 78, top + 29)), 70), (29, char.crop((183, top, 222, top + 29)).transpose(0), 190)):
+        end = end.crop((8, 0, end.width, 29)); mid = char.crop((col, top, col + 1, top + 29))
+        for x in range(176): im.paste(mid, (x, y))
+        im.paste(end, (0, y)); im.paste(end.transpose(0), (176 - end.width, y))
+    save(name, im, True, 6)
+long_bar('LONG_XP', 177); long_bar('LONG_HP', 210)
+sword = char.crop((93, 119, 108, 134)).convert('RGBA')
+sword.putdata([(0, 0, 0, 0) if max(abs(a - b) for a, b in zip(p, (38, 34, 21))) < 4 else p for p in list(sword.getdata())])
+save('SWORD', sword)
 band = stretched(card, (20, 185, 220, 213), 45, 30)
 save('BAND', band, True, 10)
 box = win.crop((40, 80, 200, 240)); box.paste((63, 68, 66), (5, 5, 155, 155)); save('POPUP_TOP', box.crop((0, 0, 160, 5))); save('POPUP_BOTTOM', box.crop((0, 155, 160, 160)))

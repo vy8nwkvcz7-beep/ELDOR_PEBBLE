@@ -31,6 +31,7 @@ BEASTS = (3, 4, 1, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
 SLOTS = ('helmet', 'breastplate', 'shoulder', 'armed', 'leged', 'boot', 'shield', 'sword')
 SCROLLS = (1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15, 4, 8, 12, 16)   # the shop's twelve, then the archmage's
 CLOAKS = (1, 2, 4, 7)       # power, fire storm, bloody rage, vampire
+ELIXIRS = (1, 2, 3, *range(7, 23))      # health, then regeneration, power, stamina and stone skin by four
 media, records = [], []
 
 def text(name):
@@ -277,10 +278,21 @@ def strip(name, pics, size, how=convert):
     for i, d in enumerate(pics): im.paste(Image.open(io.BytesIO(d)).convert('RGBA').crop((0, 0, size, size)), (0, i * size))
     save(name, how(im), False)
 icons = unpak('icons_beasts'); strip('BEAST_ICONS', [icons[i - 1] for i in BEASTS], 28)
-for slot, kind in enumerate(SLOTS):
-    icons = unpak('icons_' + kind); strip('ITEM_ICONS_%d' % slot, [icons[i - 1] for i in LOOKS], 28)
-icons = unpak('icons_rolls'); strip('SCROLL_ICONS', [icons[i - 1] for i in SCROLLS], 28)
-icons = unpak('icons_raincoats'); strip('CLOAK_ICONS', [icons[i - 1] for i in CLOAKS], 28)
+# icons.bin: u16 where each picture begins and where all ends, then small PNGs of 28x28. Things set
+# by set, scrolls, cloaks, elixirs: one by one, so that the watch holds only those it shows
+kinds = [unpak('icons_' + kind) for kind in SLOTS]
+pics = [icons[i - 1] for i in LOOKS for icons in kinds]
+for name, chosen in (('rolls', SCROLLS), ('raincoats', CLOAKS), ('goods', ELIXIRS)):
+    icons = unpak('icons_' + name); pics += [icons[i - 1] for i in chosen]
+pics = [indexed(convert(Image.open(io.BytesIO(d)).convert('RGBA').crop((0, 0, 28, 28)), 15)) for d in pics]
+at, blob = 2 * len(pics) + 2, b''
+for d in pics: blob += struct.pack('<H', at); at += len(d)
+(ROOT / 'resources' / 'icons.bin').write_bytes(blob + struct.pack('<H', at) + b''.join(pics))
+media.append({'type': 'raw', 'name': 'ICONS', 'file': 'icons.bin'})
+icons = unpak('icons_bonuses'); strip('BONUSES', icons[1:5], 13)     # of the elixirs, in the same order
+# the wall behind the hero in the inventory and on the character's page
+im = Image.open(io.BytesIO(unpak('gui')[28])).convert('RGB')
+save('ROOM', convert(im.crop((5, 15, 57, 127)), 12, 5))
 strip('COINS', unpak('icons_shop')[:3], 12, plain)
 signs = [x for x in unpak('battle_gui') if x[1:4] == b'PNG' and struct.unpack('>I', x[16:20])[0] == 13]
 strip('SIGNS', signs[:3], 13)          # bleeding, poison, fire
@@ -304,7 +316,7 @@ lines += ['};', '#endif', '']
 for old in GFX.glob('fig_*.png'): old.unlink()
 path = ROOT / 'package.json'; config = json.loads(path.read_text())
 mine = {m['name'] for m in media}
-config['pebble']['resources']['media'] = [m for m in config['pebble']['resources']['media'] if m['name'] not in mine and not m['name'].startswith('FIG_')] + media
+config['pebble']['resources']['media'] = [m for m in config['pebble']['resources']['media'] if m['name'] not in mine and not m['name'].startswith(('FIG_', 'ITEM_ICONS_', 'SCROLL_ICONS', 'CLOAK_ICONS', 'PORTRAIT'))] + media
 path.write_text(json.dumps(config, ensure_ascii=False, indent=2) + '\n')
 size = sum((ROOT / 'resources' / m['file']).stat().st_size for m in config['pebble']['resources']['media'])
 print(len(config['pebble']['resources']['media']), 'resources,', size // 1024, 'KB; largest beast', max(areas) // 2048,

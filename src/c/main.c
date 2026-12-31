@@ -5,8 +5,9 @@
 #include "original_font.h"
 #include "localization.h"
 #include "game.h"
-#include "captured_levels.h"
+#define TABLES_ELSEWHERE /* game.c keeps them */
 #define CATALOG_WITHOUT_NAMES
+#include "captured_levels.h"
 #include "catalog_data.h"
 #include "game_text.h"
 #include "figure_ids.h"
@@ -23,18 +24,21 @@
 #define ARENA_END 151
 #define FEET 152
 #define TICK_MS 100
-#define SECTIONS 9 /* eight kinds of items and the scrolls */
-#define SCROLL_SECTION 8
+#define SECTIONS 10 /* eight kinds of items, elixirs and scrolls */
+#define ELIXIR_SECTION 8
+#define SCROLL_SECTION 9
+#define HERO_X 2
+#define HERO_PANE 50 /* what the hero takes from the list of his clothes */
 static Window *window;
 static Layer *canvas;
 static GBitmap *tab_parts[6],*pillar[2],*rivets,*orn[10],*head,*foot,*coins;
-static GBitmap *city,*buildings[N_BUILDINGS],*portrait,*location;
-static GBitmap *item_icons[8],*scroll_icons,*beast_icons,*band,*popup_box[4],*menu_on,*menu_off;
-static GBitmap *cloak_icons,*arena,*bar_box,*bar_fill,*heart,*signs;
+static GBitmap *city,*buildings[N_BUILDINGS],*location;
+static GBitmap *beast_icons,*band,*popup_box[4],*menu_on,*menu_off;
+static GBitmap *room,*bonuses,*sword,*long_xp,*long_hp,*arena,*bar_box,*bar_fill,*heart,*signs;
 static Tab tab=BUILDINGS;
 static Language language=ENGLISH;
 static int selected=0,first=0,language_cursor=0,save_status=0;
-typedef enum { LIST, BUILDING_INFO, SHOP_LIST, BESTIARY, MONSTER, BATTLE, BACKPACK, STRIKES } Screen;
+typedef enum { LIST, BUILDING_INFO, SHOP_LIST, BESTIARY, MONSTER, BATTLE, BACKPACK, STRIKES, SPOILS } Screen;
 static Screen screen=LIST;
 typedef enum { NO_POPUP, NOTE, BUY_QUESTION, FIGHT_RESULT } Popup;
 static Popup popup=NO_POPUP;
@@ -42,8 +46,9 @@ static bool menu_open=false;
 static int menu_cursor=0;
 static GameSave game;
 /* the original's order of the shop's tabs; the values are the catalog's slots */
-static const uint8_t section_slot[SECTIONS]={1,0,4,5,2,3,7,6,SCROLL_SECTION};
-static int section=0,item_cursor=0,item_first=0,inv_cursor=0,inv_first=0,enemy_cursor=0,enemy_first=0,pack_cursor=0,pack_first=0,strike_cursor=0,strike_first=0;
+static const uint8_t section_slot[SECTIONS]={1,0,4,5,2,3,7,6,ELIXIR_SECTION,SCROLL_SECTION};
+static int section=0,item_cursor=0,item_first=0,inv_cursor=0,inv_first=0,enemy_cursor=0,enemy_first=0,pack_cursor=0,pack_first=0,strike_cursor=0,strike_first=0,spoil_cursor=0,spoil_first=0;
+static bool inv_things=false; /* the inventory shows elixirs and scrolls, not clothes */
 static bool save_failed=false;
 static int slide=0; /* ticks since the choice moved */
 static char note_title[64],note_text[160];
@@ -60,8 +65,6 @@ static const uint32_t bid[N_BUILDINGS]={
 };
 static const uint32_t oid[10]={RESOURCE_ID_ORN_24,RESOURCE_ID_ORN_25,RESOURCE_ID_ORN_26,RESOURCE_ID_ORN_27,RESOURCE_ID_ORN_28,
  RESOURCE_ID_ORN_29,RESOURCE_ID_ORN_30,RESOURCE_ID_ORN_31,RESOURCE_ID_ORN_32,RESOURCE_ID_ORN_33};
-static const uint32_t iid[8]={RESOURCE_ID_ITEM_ICONS_0,RESOURCE_ID_ITEM_ICONS_1,RESOURCE_ID_ITEM_ICONS_2,RESOURCE_ID_ITEM_ICONS_3,
- RESOURCE_ID_ITEM_ICONS_4,RESOURCE_ID_ITEM_ICONS_5,RESOURCE_ID_ITEM_ICONS_6,RESOURCE_ID_ITEM_ICONS_7};
 /* Out of memory the system may hand over a picture without a body: such a one is none. */
 static GBitmap *whole(GBitmap *b){
  if(b&&!gbitmap_get_data(b)){gbitmap_destroy(b);b=NULL;}
@@ -82,9 +85,9 @@ static void figure_drop(Figure *f){
  if(f->atlas)gbitmap_destroy(f->atlas);
  free(f->record);f->atlas=NULL;f->record=NULL;
 }
-static uint8_t *read_bytes(uint32_t from,uint32_t to){
+static uint8_t *read_bytes(uint32_t resource,uint32_t from,uint32_t to){
  uint8_t *b=malloc(to-from);
- if(b&&resource_load_byte_range(resource_get_handle(RESOURCE_ID_FIGURES),from,b,to-from)!=to-from){free(b);b=NULL;}
+ if(b&&resource_load_byte_range(resource_get_handle(resource),from,b,to-from)!=to-from){free(b);b=NULL;}
  return b;
 }
 #define SPARE_MEMORY 4000
@@ -93,13 +96,13 @@ static void figure_load(Figure *f,unsigned n){
  uint32_t at[3]; /* where the record and the picture begin, where they end */
  figure_drop(f);
  if(resource_load_byte_range(resource_get_handle(RESOURCE_ID_FIGURES),8*n,(uint8_t*)at,sizeof(at))!=sizeof(at)||at[1]==at[0])return;
- uint8_t *png=read_bytes(at[1],at[2]);
+ uint8_t *png=read_bytes(RESOURCE_ID_FIGURES,at[1],at[2]);
  if(!png)return;
  /* the header of the picture tells how much it takes unpacked */
  size_t wide=png[18]<<8|png[19],high=png[22]<<8|png[23],need=(wide*png[24]+7)/8*high+at[1]-at[0];
  if(heap_bytes_free()<need+SPARE_MEMORY){free(png);return;}
  f->atlas=whole(gbitmap_create_from_png_data(png,at[2]-at[1]));free(png);
- f->record=read_bytes(at[0],at[1]);
+ f->record=read_bytes(RESOURCE_ID_FIGURES,at[0],at[1]);
  if(!f->atlas||!f->record)figure_drop(f);
 }
 static const uint8_t *figure_anims(const Figure *f){return f->record+4+6*f->record[1];}
@@ -150,6 +153,24 @@ static void figure_frame(const Figure *f,unsigned frame,int x,int y,bool mirror)
 static void icon(GContext *c,const GBitmap *strip,int n,int size,int x,int y){
  hold(c);copy_part(strip,0,n*size,size,size,x,y,false);release(c);
 }
+/* Pictures of things: read when a row shows them, the one unseen for longest makes room. */
+enum { ICON_ITEMS=0, ICON_SCROLLS=104, ICON_CLOAKS=120, ICON_ELIXIRS=124 };
+static struct { GBitmap *b; int id; unsigned seen; } thing[6];
+static void things_drop(void){for(int i=0;i<6;i++)if(thing[i].b){gbitmap_destroy(thing[i].b);thing[i].b=NULL;}}
+static void thing_icon(GContext *c,int id,int x,int y){
+ static unsigned now=0;int k=0;now++;
+ for(int i=0;i<6;i++){
+  if(thing[i].b&&thing[i].id==id){k=i;break;}
+  if(thing[k].b&&(!thing[i].b||thing[i].seen<thing[k].seen))k=i;
+ }
+ if(!thing[k].b||thing[k].id!=id){
+  uint8_t at[4],*png;
+  if(thing[k].b){gbitmap_destroy(thing[k].b);thing[k].b=NULL;}
+  if(resource_load_byte_range(resource_get_handle(RESOURCE_ID_ICONS),2*(uint32_t)id,at,4)!=4||!(png=read_bytes(RESOURCE_ID_ICONS,u16(at),u16(at+2))))return;
+  thing[k].b=whole(gbitmap_create_from_png_data(png,u16(at+2)-u16(at)));thing[k].id=id;free(png);
+ }
+ thing[k].seen=now;icon(c,thing[k].b,0,28,x,y);
+}
 /* The hero with everything he wears, in the Java client's order of layers. */
 static Figure body,hair,cloak,gear[8];
 static bool hero_loaded=false;
@@ -168,6 +189,18 @@ static void hero_load(bool wanted){
  if(game.cloak)figure_load(&cloak,(unsigned)(FIGURE_CLOAK_0+2*(game.cloak-1)+(armed()?1:0)));
  for(int i=0;i<7;i++)if(game.equipment[order[i]])gear_load(order[i]);
  if(!game.equipment[0])figure_load(&hair,FIGURE_HAIR);
+}
+/* one piece put on or taken off; another weapon changes the pose, and so all of him */
+static void hero_change(int slot){
+ if(!hero_loaded)return;
+ if(slot==7){hero_load(false);return;}
+ if(slot==8){
+  figure_drop(&cloak);
+  if(game.cloak)figure_load(&cloak,(unsigned)(FIGURE_CLOAK_0+2*(game.cloak-1)+(armed()?1:0)));
+  return;
+ }
+ figure_drop(&gear[slot]);if(game.equipment[slot])gear_load(slot);
+ if(slot==0){if(game.equipment[0])figure_drop(&hair);else figure_load(&hair,FIGURE_HAIR);}
 }
 static void hero_draw(int step,int x,int y,bool mirror){
  static const uint8_t over[6]={1,4,5,2,3,0}; /* breastplate, leggings, boots, shoulders, bracers, helmet */
@@ -193,6 +226,7 @@ static Round current_round;
 static int event_at=0,shown_ticks=0,turn_ms=0,zone=ZONE_UP,chosen_scroll=NO_SCROLL,fight_enemy=0,end_ticks=0;
 static unsigned shown_hp=0,shown_enemy=0;
 static AppTimer *ticker=NULL;
+static bool hero_due=false;
 static void foe_load(int id){ /* -1: none; the mimic is our own picture */
  if(id==foe_loaded||(releasing&&id>=0))return;
  foe_loaded=id;figure_drop(&foe);
@@ -221,38 +255,35 @@ static void effect_load(int kind){
  if(kind)figure_load(&effect,(unsigned)(FIGURE_FX_1+kind-1));
 }
 static void tick(void *data);
-static void keep_ticking(void){if(!ticker)ticker=app_timer_register(TICK_MS,tick,NULL);}
+static void keep_ticking(void){if(!ticker)ticker=app_timer_register(screen==LIST&&tab==CHARACTER&&!hero_due?1000:TICK_MS,tick,NULL);}
 /* Everything a screen needs is read here and the rest is dropped, first of all the biggest. */
 static void sort_pictures(void){
  bool fight=screen==BATTLE,pack=screen==BACKPACK,monster=screen==MONSTER;
  bool lists=screen==LIST;
- int slot=screen==SHOP_LIST?section_slot[section]:-1;
+ bool clothes=lists&&tab==INVENTORY&&!inv_things,hero=lists&&tab==CHARACTER;
  want(&city,RESOURCE_ID_CITY,lists&&tab==BUILDINGS);
  for(int i=0;i<N_BUILDINGS;i++)want(&buildings[i],bid[i],(lists&&tab==BUILDINGS)||(screen==BUILDING_INFO&&i==selected));
- want(&portrait,RESOURCE_ID_PORTRAIT,lists&&tab==CHARACTER);
  want(&location,RESOURCE_ID_LOCATION,lists&&tab==LOCATIONS);
  want(&beast_icons,RESOURCE_ID_BEAST_ICONS,screen==BESTIARY);
- bool wears[8]={false};
- if(lists&&tab==INVENTORY)for(int i=0;i<5;i++){int id=game_owned_at(&game,(unsigned)(inv_first+i));if(id>=0)wears[id%8]=true;}
- if(slot>=0&&slot<8)wears[slot]=true;
- for(int i=0;i<8;i++)want(&item_icons[i],iid[i],wears[i]);
+ if(!pack&&screen!=SHOP_LIST&&screen!=SPOILS&&!(lists&&tab==INVENTORY))things_drop();
+ want(&room,RESOURCE_ID_ROOM,clothes||hero);want(&bonuses,RESOURCE_ID_BONUSES,hero);want(&sword,RESOURCE_ID_SWORD,hero);
+ want(&long_xp,RESOURCE_ID_LONG_XP,hero);want(&long_hp,RESOURCE_ID_LONG_HP,hero);
  if(!fight){want(&arena,0,false);figure_drop(&selector);}
- want(&scroll_icons,RESOURCE_ID_SCROLL_ICONS,pack||slot==SCROLL_SECTION||(lists&&tab==INVENTORY));
  if(fight)want(&arena,(game.victories+game.xp)%2?RESOURCE_ID_ARENA_1:RESOURCE_ID_ARENA_0,true);
  if(fight&&!releasing&&!selector.record)figure_load(&selector,FIGURE_SELECTOR);
  foe_load(fight?fight_enemy:monster?enemy_cursor:-1);
  want(&bar_box,RESOURCE_ID_BAR,fight);
  want(&bar_fill,RESOURCE_ID_BAR_FILL,fight);want(&heart,RESOURCE_ID_HEART,fight);want(&signs,RESOURCE_ID_SIGNS,fight);
  want(&head,RESOURCE_ID_HEAD,!fight);want(&coins,RESOURCE_ID_COINS,!fight||popup!=NO_POPUP);
- hero_load(fight||(monster&&enemy_cursor==MOB_MIMIC));
+ /* dressing him takes up to a second: his pages open without him, he steps in at the next tick */
+ hero_due=(clothes||hero)&&!hero_loaded;
+ if(!hero_due)hero_load(fight||clothes||hero||(monster&&enemy_cursor==MOB_MIMIC));
  want(&band,RESOURCE_ID_BAND,monster);
- want(&cloak_icons,RESOURCE_ID_CLOAK_ICONS,lists&&tab==INVENTORY&&game.cloaks);
- 
  if(!fight){effect_load(0);figure_drop(&flash);}
  static const uint32_t pid[4]={RESOURCE_ID_POPUP_TOP,RESOURCE_ID_POPUP_BOTTOM,RESOURCE_ID_POPUP_LEFT,RESOURCE_ID_POPUP_RIGHT};
  for(int i=0;i<4;i++)want(&popup_box[i],pid[i],popup!=NO_POPUP);
  want(&menu_on,RESOURCE_ID_MENU_ON,menu_open);want(&menu_off,RESOURCE_ID_MENU_OFF,menu_open);
- if(fight||monster||screen==SHOP_LIST||(lists&&tab==INVENTORY))keep_ticking();
+ if(fight||monster||screen==SHOP_LIST||screen==SPOILS||(lists&&tab==INVENTORY)||hero_due||(hero&&game_effect_left(&game,(uint32_t)time(NULL))))keep_ticking();
 }
 static void load_pictures(void){releasing=true;sort_pictures();releasing=false;sort_pictures();}
 static void go(Screen to){slide=0;screen=to;menu_open=false;popup=NO_POPUP;load_pictures();refresh();}
@@ -278,9 +309,11 @@ static void enter_fight(void){
  fight_enemy=game.opponent-1;shown_hp=game.hp;shown_enemy=game.enemy_hp;chosen_scroll=NO_SCROLL;
  go(BATTLE);play(&hero_actor,&body,ANIM_IDLE);play(&foe_actor,foe_figure(),ANIM_IDLE);next_turn();
 }
+static void catch_up(void){game_rest(&game,(uint32_t)time(NULL));}
 static void take_turn(int with_zone){
+ catch_up();
  current_round=game_round(&game,with_zone,chosen_scroll);
- chosen_scroll=NO_SCROLL;game.clock=(uint32_t)time(NULL);save_game();
+ chosen_scroll=NO_SCROLL;save_game();
  if(!current_round.events)return;
  event_at=0;start_event();
 }
@@ -319,15 +352,19 @@ static void act(void){
 }
 static void tick(void *data){
  (void)data;ticker=NULL;
+ if(hero_due){hero_due=false;hero_load(true);}
  if(screen==BATTLE){act();keep_ticking();refresh();}
  else if(screen==MONSTER){
   if(foe_loaded==MOB_MIMIC)animate(&hero_actor,&body);else animate(&foe_actor,&foe);
   keep_ticking();refresh();
- }else if(screen==SHOP_LIST||(screen==LIST&&tab==INVENTORY)){slide++;keep_ticking();if(!popup&&!menu_open)refresh();}
+ }else if(screen==LIST&&tab==CHARACTER){
+  catch_up();if(game_effect_left(&game,(uint32_t)time(NULL)))keep_ticking();
+  refresh();
+ }else if(screen==SHOP_LIST||screen==SPOILS||(screen==LIST&&tab==INVENTORY)){slide++;keep_ticking();if(!popup&&!menu_open)refresh();}
 }
 
 /* ---- names, kept in resources; each is good until the next call for the same kind ---- */
-enum { NAME_ITEMS=0, NAME_ENEMIES=104, NAME_SCROLLS=134, NAME_CLOAKS=150, NAMES=154 };
+enum { NAME_ITEMS=0, NAME_ENEMIES=104, NAME_SCROLLS=134, NAME_CLOAKS=150, NAME_ELIXIRS=154, NAMES=173 };
 static const char *name_read(char *to,size_t size,unsigned n){
  uint8_t at[4];ResHandle h=resource_get_handle(RESOURCE_ID_NAMES);
  to[0]=0;
@@ -341,6 +378,7 @@ static const char *item_name(unsigned id){static char b[80];return name_read(b,s
 static const char *enemy_name(unsigned id){static char b[48];return name_read(b,sizeof(b),NAME_ENEMIES+id);}
 static const char *scroll_name(unsigned id){static char b[64];return name_read(b,sizeof(b),NAME_SCROLLS+id);}
 static const char *cloak_name(unsigned id){static char b[48];return name_read(b,sizeof(b),NAME_CLOAKS+id);}
+static const char *elixir_name(unsigned id){static char b[80];return name_read(b,sizeof(b),NAME_ELIXIRS+id);}
 
 /* ---- letters and frames ---- */
 static uint16_t decode(const char **p){
@@ -360,8 +398,10 @@ static void rect(GContext *c,int x,int y,int w,int h,GColor col){
 static int ink_left=0,ink_right=WIDTH;
 static void glyph(GContext *c,uint16_t code,int x,int y){
  const Glyph *f=lookup(code);if(!f)return;
+ const uint8_t *row=font_rows+f->at;
  for(int yy=0;yy<f->h;yy++){
-  for(int xx=0;xx<f->w;xx++)if((f->bits[yy]&(1<<xx))&&x+xx>=ink_left&&x+xx<ink_right)graphics_draw_pixel(c,GPoint(x+xx,y+f->dy+yy));
+  unsigned bits=*row++;if(f->w>8)bits|=(unsigned)*row++<<8;
+  for(int xx=0;xx<f->w;xx++)if((bits&(1u<<xx))&&x+xx>=ink_left&&x+xx<ink_right)graphics_draw_pixel(c,GPoint(x+xx,y+f->dy+yy));
  }
 }
 static GColor ink;
@@ -497,71 +537,87 @@ static void footer(GContext *c,const char *left,const char *right){
 static void header(GContext *c,const char *title){bmp(c,head,0,0);text_at(c,title,10,6,180,true);}
 static void pillars(GContext *c,int y){tile(c,pillar[0],0,y,12,FOOT_TOP-y);tile(c,pillar[1],188,y,12,FOOT_TOP-y);}
 static void hint(GContext *c,const char *s){text_at(c,save_failed?gt()->save_error:s,14,208,172,true);}
-static void draw_stat(GContext *c,const char *label,unsigned value,int y){
- char b[24];snprintf(b,sizeof(b),"%u",value);
- text_at(c,label,20,y,102,false);text_at(c,b,120,y,62,true);
-}
-static void bar(GContext *c,const char *label,unsigned val,unsigned max,int y,GColor co){
- char b[32];snprintf(b,sizeof(b),"%u/%u",val,max);
- text_at(c,label,20,y,82,false);text_at(c,b,100,y,80,true);
- rect(c,22,y+13,156,7,GColorDarkGray);
- if(max&&val)rect(c,23,y+14,(int)(154u*(val>max?max:val)/max),5,co);
-}
 /* A row of a list: the chosen one lies on the brown plate between two chains. */
+static int row_left=0; /* the rows of the clothes begin farther right, beside the hero */
 static void row_plate(GContext *c,int y,bool active){
  if(!active)return;
- int h=FOOT_TOP-y<30?FOOT_TOP-y:30;
- rect(c,24,y,151,h,GColorFromHEX(0x555500));
- tile(c,orn[4],17,y+4,4,h>8?h-8:1);bmp(c,orn[0],15,y-2);bmp(c,orn[1],15,y+26);
+ int h=FOOT_TOP-y<30?FOOT_TOP-y:30,l=row_left;
+ rect(c,24+l,y,151-l,h,GColorFromHEX(0x555500));
+ tile(c,orn[4],17+l,y+4,4,h>8?h-8:1);bmp(c,orn[0],15+l,y-2);bmp(c,orn[1],15+l,y+26);
  tile(c,orn[4],177,y+4,4,h>8?h-8:1);bmp(c,orn[2],175,y-2);bmp(c,orn[3],175,y+26);
 }
+/* the hero in what he wears stands before the wall */
+static void hero_pane(GContext *c){
+ GColor gold=GColorFromHEX(0xAAAA55);
+ bmp(c,room,12,29);clip_top=29;clip_bottom=141;hold(c);hero_draw(0,HERO_X,137,false);release(c);clip_top=0;clip_bottom=HEIGHT;
+ tile(c,pillar[0],0,29,12,194);rect(c,64,29,120,194,GColorBlack);rect(c,12,141,52,2,gold);rect(c,64,29,2,114,gold);
+}
+static void long_bar(GContext *c,const GBitmap *b,unsigned val,unsigned max,int y){
+ int end=max?(int)(16+144u*(val<max?val:max)/max):16;char s[32];
+ if(max&&val>=max)end=176;
+ hold(c);copy_part(b,0,29,176,29,12,y,false);copy_part(b,0,0,end,29,12,y,false);release(c);
+ snprintf(s,sizeof(s),"%u / %u",val,max);text_over(c,s,20,y+7,160,GColorWhite);
+}
+static void side_line(GContext *c,const char *label,const char *value,int y){
+ text_at(c,label,72,y,70,false);text_at(c,value,184-text_width(value),y,112,false);
+}
 static void character_page(GContext *c){
- const GameText *t=gt();
- bmp(c,portrait,23,36);text_at(c,locales[language].tabs[CHARACTER],54,40,126,false);
- draw_stat(c,t->level,game.level,61);
- bar(c,t->health,game.hp,game_max_hp(&game),82,GColorDarkCandyAppleRed);
+ const GameText *t=gt();char b[48];
+ uint32_t left=game_effect_left(&game,(uint32_t)time(NULL));
+ hero_pane(c);tile(c,pillar[1],188,29,12,194);
+ snprintf(b,sizeof(b),"%u",game.level);side_line(c,t->level,b,35);
+ bmp(c,sword,71,54);if(game.effect[ELIXIR_POWER])ink=GColorGreen;
+ snprintf(b,sizeof(b),"%u",game_damage(&game));text_at(c,b,90,55,90,false);ink=GColorWhite;
+ money_at(c,game.money,71,75,0,false);
+ if(left){ /* the time of the bonus that ends first, as in the original, and all their signs */
+  snprintf(b,sizeof(b),"%u:%02u:%02u",(unsigned)(left/3600),(unsigned)(left/60%60),(unsigned)(left%60));side_line(c,t->bonus,b,98);
+  for(int i=0,x=72;i<GAME_ELIXIR_KINDS;i++)if(game.effect[i]){icon(c,bonuses,i,13,x,116);x+=15;}
+ }
  const EldorLevelData *l=&ELDOR_LEVEL_DATA[game.level-1];
- bar(c,t->xp,game.xp-l->exp_min,l->exp_max-l->exp_min,111,GColorIslamicGreen);
- draw_stat(c,t->damage,game_damage(&game),140);
- text_at(c,t->money,20,164,100,false);money_at(c,game.money,20,183,160,true);
+ long_bar(c,long_xp,game.xp-l->exp_min,l->exp_max-l->exp_min,143);
+ long_bar(c,long_hp,game.hp,game_max_hp(&game),174);
  unsigned known=0;for(uint32_t k=game.combo_known;k;k&=k-1)known++;
- char b[48];snprintf(b,sizeof(b),"%s: %u / %u",t->super_strikes,known,GAME_COMBOS);hint(c,b);
+ snprintf(b,sizeof(b),"%s: %u / %u",t->super_strikes,known,GAME_COMBOS);hint(c,b);
 }
 static unsigned cloak_count(void){unsigned n=0;for(unsigned i=0;i<GAME_CLOAKS;i++)n+=game_cloak_owned(&game,i);return n;}
 static int cloak_at(int index){for(int i=0;i<GAME_CLOAKS;i++)if(game_cloak_owned(&game,(unsigned)i)&&!index--)return i;return -1;}
-/* Things, then cloaks, then scrolls: what lies in a row of the inventory. */
-typedef enum { ROW_ITEM, ROW_CLOAK, ROW_SCROLL } RowKind;
+/* The inventory has two parts, as in the original: clothes with cloaks, and the things that are used up. */
+typedef enum { ROW_ITEM, ROW_CLOAK, ROW_SCROLL, ROW_ELIXIR } RowKind;
 static RowKind inventory_row(int j,int *id){
- int things=(int)game_owned_count(&game),cloaks=(int)cloak_count();
- if(j<things){*id=game_owned_at(&game,(unsigned)j);return ROW_ITEM;}
- if(j<things+cloaks){*id=cloak_at(j-things);return ROW_CLOAK;}
- *id=game_scroll_at(&game,(unsigned)(j-things-cloaks));return ROW_SCROLL;
+ int before=(int)(inv_things?game_elixir_kinds(&game):game_owned_count(&game));
+ if(j<before){*id=inv_things?game_elixir_at(&game,(unsigned)j):game_owned_at(&game,(unsigned)j);return inv_things?ROW_ELIXIR:ROW_ITEM;}
+ j-=before;*id=inv_things?game_scroll_at(&game,(unsigned)j):cloak_at(j);return inv_things?ROW_SCROLL:ROW_CLOAK;
 }
-static int inventory_count(void){return (int)(game_owned_count(&game)+cloak_count()+game_scroll_kinds(&game));}
-static void scroll_row(GContext *c,int scroll,int y){
- /* "a weak scroll" above, "of health" and the number below */
- char b[80],line[80];const char *name=scroll_name((unsigned)(scroll)),*last=strrchr(name,' ');
+static int inventory_count(void){return (int)(inv_things?game_elixir_kinds(&game)+game_scroll_kinds(&game):game_owned_count(&game)+cloak_count());}
+/* "a strong elixir" above, "of stone skin" and the number below; count 0: no number */
+static void stack_row(GContext *c,int picture,const char *name,unsigned count,int y){
+ char b[96],line[80];const char *last=strrchr(name,' ');
+ if(picture>=ICON_ELIXIRS&&last){last=strchr(name,' ');if(strchr(last+1,' '))last=strchr(last+1,' ');}
  snprintf(line,sizeof(line),"%s",name);if(last)line[last-name]=0;
- snprintf(b,sizeof(b),"%s x%u",last?last+1:"",game.scrolls[scroll]);
- icon(c,scroll_icons,scroll,28,25,y+1);text_at(c,line,56,y+1,118,false);text_at(c,b,56,y+16,118,false);
+ if(count)snprintf(b,sizeof(b),"%s x%u",last?last+1:"",count);else snprintf(b,sizeof(b),"%s",last?last+1:"");
+ thing_icon(c,picture,25,y+1);text_at(c,line,56,y+1,118,false);text_at(c,b,56,y+16,118,false);
 }
+static void scroll_row(GContext *c,int scroll,int y){stack_row(c,ICON_SCROLLS+scroll,scroll_name((unsigned)scroll),game.scrolls[scroll],y);}
 static void inventory_page(GContext *c){
- const GameText *t=gt();int n=inventory_count();
- if(!n){text_at(c,t->inventory_empty,15,118,170,true);return;}
+ const GameText *t=gt();int n=inventory_count(),l=inv_things?0:HERO_PANE;
+ if(!inv_things)hero_pane(c);
+ if(!n)text_at(c,t->inventory_empty,15+l,118,170-l,true);
+ row_left=l;
  for(int i=0;i<5&&inv_first+i<n;i++){
-  int j=inv_first+i,y=36+i*ROW;
+  int j=inv_first+i,y=36+i*ROW,id;RowKind kind=inventory_row(j,&id);char b[32];
   row_plate(c,y,j==inv_cursor);
-  int id;RowKind kind=inventory_row(j,&id);
   if(kind==ROW_SCROLL){scroll_row(c,id,y);continue;}
-  if(kind==ROW_CLOAK){
-   icon(c,cloak_icons,id,28,25,y+1);name_at(c,cloak_name((unsigned)(id)),56,y+1,118,j==inv_cursor);
-   text_at(c,game.cloak==id+1?t->equipped:t->owned,56,y+16,118,false);continue;
-  }
-  icon(c,item_icons[id%8],id/8,28,25,y+1);
-  name_at(c,item_name((unsigned)id),56,y+1,118,j==inv_cursor);text_at(c,game_worn(&game,(unsigned)id)?t->equipped:t->owned,56,y+16,118,false);
+  if(kind==ROW_ELIXIR){stack_row(c,ICON_ELIXIRS+id,elixir_name((unsigned)id),game.elixirs[id],y);continue;}
+  bool worn=kind==ROW_CLOAK?game.cloak==id+1:game_worn(&game,(unsigned)id);
+  thing_icon(c,kind==ROW_CLOAK?ICON_CLOAKS+id:id,25+l,y+1);
+  if(worn)ink=GColorLightGray; /* the original dims what is worn */
+  name_at(c,kind==ROW_CLOAK?cloak_name((unsigned)id):item_name((unsigned)id),56+l,y+1,118-l,j==inv_cursor);
+  if(kind==ROW_CLOAK)b[0]=0;else snprintf(b,sizeof(b),"%s %u",t->level,ELDOR_ITEMS[id].required_level);
+  text_at(c,worn?t->equipped:b,56+l,y+16,118-l,false);ink=GColorWhite;
  }
- rail(c,34,172,inv_cursor,n);
- char b[24];snprintf(b,sizeof(b),"%d / %d",inv_cursor+1,n);hint(c,b);
+ row_left=0;
+ if(n)rail(c,34,172,inv_cursor,n);
+ char b[48];snprintf(b,sizeof(b),"%s: %d / %d",inv_things?t->things:t->clothes,n?inv_cursor+1:0,n);hint(c,b);
 }
 /* Tabs as wide as their words; they slide so that the chosen one is always whole. */
 static void tab_row(GContext *c,const char *const *words,int count,int active,int y){
@@ -587,13 +643,15 @@ static void shop_tabs(GContext *c){
 static void fight_tabs(GContext *c,int active){
  const char *words[2]={gt()->fight_tab,gt()->backpack};tab_row(c,words,2,active,0);
 }
-static int section_count(void){return section_slot[section]==SCROLL_SECTION?GAME_SHOP_SCROLLS:13;}
+static int section_count(void){int s=section_slot[section];return s==SCROLL_SECTION?GAME_SHOP_SCROLLS:s==ELIXIR_SECTION?GAME_SHOP_ELIXIRS:13;}
 static int shop_item(void){return item_cursor*8+section_slot[section];}
 static uint32_t shop_price(int cursor){
- return section_slot[section]==SCROLL_SECTION?game_scrolls[cursor].price:ELDOR_ITEMS[cursor*8+section_slot[section]].price;
+ int s=section_slot[section];
+ return s==SCROLL_SECTION?game_scrolls[cursor].price:s==ELIXIR_SECTION?game_elixirs[game_shop_elixirs[cursor]].price:ELDOR_ITEMS[cursor*8+section_slot[section]].price;
 }
 static const char *shop_name(int cursor){
- return section_slot[section]==SCROLL_SECTION?scroll_name((unsigned)(cursor)):item_name((unsigned)(cursor*8+section_slot[section]));
+ int s=section_slot[section];
+ return s==SCROLL_SECTION?scroll_name((unsigned)(cursor)):s==ELIXIR_SECTION?elixir_name(game_shop_elixirs[cursor]):item_name((unsigned)(cursor*8+section_slot[section]));
 }
 static void shop_list(GContext *c){
  const GameText *t=gt();int slot=section_slot[section];
@@ -601,12 +659,13 @@ static void shop_list(GContext *c){
  for(int i=0;i<5&&item_first+i<section_count();i++){
   int k=item_first+i,y=53+i*ROW;
   row_plate(c,y,k==item_cursor);
-  clip_bottom=FOOT_TOP;icon(c,slot==SCROLL_SECTION?scroll_icons:item_icons[slot],k,28,25,y+1);clip_bottom=HEIGHT;
+  clip_bottom=FOOT_TOP;thing_icon(c,slot==SCROLL_SECTION?ICON_SCROLLS+k:slot==ELIXIR_SECTION?ICON_ELIXIRS+game_shop_elixirs[k]:k*8+slot,25,y+1);clip_bottom=HEIGHT;
   name_at(c,shop_name(k),56,y+1,118,k==item_cursor);
   if(y+16<FOOT_TOP){
    money_at(c,shop_price(k),56,y+16,0,false);
-   if(slot!=SCROLL_SECTION&&game_owned(&game,(unsigned)(k*8+slot)))text_at(c,t->owned,122,y+16,54,false);
-   else if(slot==SCROLL_SECTION&&game.scrolls[k]){char b[8];snprintf(b,sizeof(b),"x%u",game.scrolls[k]);text_at(c,b,140,y+16,34,false);}
+   unsigned have=slot==SCROLL_SECTION?game.scrolls[k]:slot==ELIXIR_SECTION?game.elixirs[game_shop_elixirs[k]]:0;
+   if(have){char b[8];snprintf(b,sizeof(b),"x%u",have);text_at(c,b,140,y+16,34,false);}
+   else if(slot<8&&game_owned(&game,(unsigned)(k*8+slot)))text_at(c,t->owned,122,y+16,54,false);
   }
  }
  rail(c,51,154,item_cursor,section_count());
@@ -676,7 +735,7 @@ static void small_sword(GContext *c,int kind,int x0,int y0,bool used){
   else if(y>=1&&y<9&&x>=1&&x<9)k=slant[kind==ZONE_UP?y-1:8-y][x-1];
   if(k=='.')continue;
   GColor v=GColorBlack;
-  if(pass==4)v=used?(k=='L'?GColorLightGray:GColorDarkGray):k=='L'?GColorFromHEX(0xAAFFFF):k=='B'?GColorFromHEX(0x55AAFF):k=='d'?GColorFromHEX(0x0055AA):k=='g'?GColorFromHEX(0xFFAA55):GColorFromHEX(0xAA5500);
+  if(pass==4)v=used?(k=='L'?GColorLightGray:GColorDarkGray):k=='L'?GColorFromHEX(0xAAFFFF):k=='B'?GColorFromHEX(0x55AAFF):k=='d'?GColorFromHEX(0x0055AA):k=='g'?GColorFromHEX(0xFFAA55):GColorFromHEX(0xAAAA55);
   graphics_context_set_stroke_color(c,v);graphics_draw_pixel(c,GPoint(x0+x+edge[pass][0],y0+y+edge[pass][1]));
  }
 }
@@ -755,6 +814,17 @@ static void strikes_page(GContext *c){
  rail(c,27,178,strike_cursor,GAME_COMBOS);
  header(c,t->super_strikes);footer(c,t->back,game.combo_known>>strike_cursor&1?t->choose:"");
 }
+/* what the beast has left, after the fight */
+static void spoils_page(GContext *c){
+ pillars(c,26);
+ for(int i=0;i<5&&spoil_first+i<current_round.loots;i++){
+  int k=spoil_first+i,y=30+i*ROW,id=current_round.loot[k];row_plate(c,y,k==spoil_cursor);
+  if(id>=LOOT_ELIXIR)stack_row(c,ICON_ELIXIRS+id-LOOT_ELIXIR,elixir_name((unsigned)(id-LOOT_ELIXIR)),0,y);
+  else if(id>=LOOT_CLOAK)stack_row(c,ICON_CLOAKS+id-LOOT_CLOAK,cloak_name((unsigned)(id-LOOT_CLOAK)),0,y);
+  else stack_row(c,ICON_SCROLLS+id,scroll_name((unsigned)id),0,y);
+ }
+ rail(c,27,178,spoil_cursor,current_round.loots);header(c,gt()->found);footer(c,"",gt()->ok);
+}
 static void building_info(GContext *c){
  const GameText *t=gt();bmp(c,buildings[selected],86,42);
  wrapped(c,locales[language].buildings[selected],15,76,170,2);
@@ -762,17 +832,22 @@ static void building_info(GContext *c){
  else{wrapped(c,t->unavailable,15,125,170,2);hint(c,t->back);}
 }
 /* ---- windows over a screen ---- */
-static int menu_items(const char *out[2]){
+static int menu_items(const char *out[3]){
  const GameText *t=gt();
  if(screen==BESTIARY){out[0]=t->fight;out[1]=t->info;return 2;}
  if(screen==MONSTER){out[0]=t->fight;return 1;}
  if(screen==SHOP_LIST){out[0]=t->buy;out[1]=t->info;return 2;}
- int id;RowKind kind=inventory_row(inv_cursor,&id);
- if(kind==ROW_SCROLL){out[0]=t->info;return 1;}
- out[0]=(kind==ROW_CLOAK?game.cloak==id+1:game_worn(&game,(unsigned)id))?t->remove:t->equip;out[1]=t->info;return 2;
+ int id,n=0;
+ if(inventory_count()){
+  RowKind kind=inventory_row(inv_cursor,&id);
+  if(kind==ROW_ELIXIR)out[n++]=t->use;
+  else if(kind!=ROW_SCROLL)out[n++]=(kind==ROW_CLOAK?game.cloak==id+1:game_worn(&game,(unsigned)id))?t->remove:t->equip;
+  out[n++]=t->info;
+ }
+ out[n++]=inv_things?t->clothes:t->things;return n; /* the other part of the inventory */
 }
 static void menu_window(GContext *c){
- const char *s[2];int n=menu_items(s);
+ const char *s[3];int n=menu_items(s);
  for(int i=0;i<n;i++){
   int y=FOOT_TOP-18*(n-i);
   bmp(c,i==menu_cursor?menu_on:menu_off,44,y);
@@ -803,10 +878,7 @@ static void popup_window(GContext *c){
    snprintf(b,sizeof(b),"%s: +%lu",t->xp,(unsigned long)r->xp);text_at(c,b,28,102,144,true);
    money_at(c,r->bronze,28,118,144,true);
    if(r->levels_gained){ink=GColorYellow;text_at(c,t->lvlup,28,142,144,true);ink=GColorWhite;money_at(c,r->level_bonus,28,156,144,true);}
-   if(r->scroll>=0||r->cloak>=0){
-    ink=GColorYellow;text_at(c,t->found,28,46,144,true);ink=GColorWhite;
-    text_at(c,r->cloak>=0?cloak_name((unsigned)(r->cloak)):scroll_name((unsigned)(r->scroll)),26,61,148,true);
-   }
+   if(r->loots){snprintf(b,sizeof(b),"%s: %u",t->found,r->loots);ink=GColorYellow;text_at(c,b,28,54,144,true);ink=GColorWhite;}
   }else wrapped(c,t->dead,28,110,144,3);
   footer(c,"",t->ok);
  }
@@ -821,6 +893,7 @@ static void draw(Layer *layer,GContext *c){
  case BATTLE:battle_page(c);break;
  case BACKPACK:backpack_page(c);break;
  case STRIKES:strikes_page(c);break;
+ case SPOILS:spoils_page(c);break;
  default:
   tile(c,pillar[0],0,29,12,194);tile(c,pillar[1],188,29,12,194);title_strip(c);tile(c,rivets,0,223,WIDTH,5);
   if(screen==BUILDING_INFO)building_info(c);
@@ -849,17 +922,18 @@ static void list_step(int *cur,int *begin,int n,int visible,int d){
 static void step(int d){
  slide=0;
  if(popup)return;
- if(menu_open){const char *s[2];int n=menu_items(s);menu_cursor=(menu_cursor+d+n)%n;refresh();return;}
+ if(menu_open){const char *s[3];int n=menu_items(s);menu_cursor=(menu_cursor+d+n)%n;refresh();return;}
  switch(screen){
  case BATTLE:if(!playing&&!end_ticks){zone+=d;if(zone<ZONE_UP)zone=ZONE_UP;if(zone>ZONE_DOWN)zone=ZONE_DOWN;}break;
  case BACKPACK:list_step(&pack_cursor,&pack_first,(int)game_scroll_kinds(&game),5,d);break;
  case SHOP_LIST:list_step(&item_cursor,&item_first,section_count(),4,d);break;
+ case SPOILS:list_step(&spoil_cursor,&spoil_first,current_round.loots,5,d);break;
  case STRIKES:list_step(&strike_cursor,&strike_first,GAME_COMBOS,5,d);break;
  case BESTIARY:list_step(&enemy_cursor,&enemy_first,MOB_COUNT,5,d);break;
  case LIST:
   if(tab==SETTINGS){language_cursor=(language_cursor+d+LANGUAGE_COUNT)%LANGUAGE_COUNT;save_status=0;}
   else if(tab==BUILDINGS)list_step(&selected,&first,N_BUILDINGS,VISIBLE,d);
-  else if(tab==INVENTORY){list_step(&inv_cursor,&inv_first,inventory_count(),5,d);load_pictures();}
+  else if(tab==INVENTORY){list_step(&inv_cursor,&inv_first,inventory_count(),5,d);}
   break;
  default:break;
  }
@@ -874,14 +948,13 @@ static void change_tab(int d){
  if(tab==SETTINGS){language_cursor=language;save_status=0;}
  go(LIST);
 }
-static void catch_up(void){if(!game.opponent)game_rest(&game,(uint32_t)time(NULL));}
 static void up(ClickRecognizerRef r,void *c){(void)r;(void)c;step(-1);}
 static void down(ClickRecognizerRef r,void *c){(void)r;(void)c;step(1);}
 static void long_up(ClickRecognizerRef r,void *c){(void)r;(void)c;change_tab(-1);}
 static void long_down(ClickRecognizerRef r,void *c){(void)r;(void)c;change_tab(1);}
 static const char *status_text(GameStatus status){
  const GameText *t=gt();
- return status==GAME_LOCKED?t->locked:status==GAME_POOR?t->poor:status==GAME_OWNED?t->already:status==GAME_DEAD?t->dead:t->unavailable;
+ return status==GAME_LOCKED?t->locked:status==GAME_POOR?t->poor:status==GAME_OWNED?t->already:status==GAME_DEAD?t->dead:status==GAME_FULL?t->full:status==GAME_WEAKER?t->weaker:t->unavailable;
 }
 static void item_note(unsigned id){
  const GameText *t=gt();const EldorItemData *v=&ELDOR_ITEMS[id];char b[160];int n=snprintf(b,sizeof(b),"%s %u",t->level,v->required_level);
@@ -900,6 +973,24 @@ static void scroll_note(int id){
   snprintf(b+n,sizeof(b)-n,")");
  }
  note(scroll_name((unsigned)(id)),b);
+}
+static void elixir_note(int id){
+ const GameText *t=gt();const ElixirData *e=&game_elixirs[id];char b[160];int n=0;
+ if(e->price)n=snprintf(b,sizeof(b),"%s %u\n",t->level,e->level);
+ if(e->kind==ELIXIR_HEALTH)snprintf(b+n,sizeof(b)-n,"%s +%u",t->health,e->power);
+ else{
+  n+=snprintf(b+n,sizeof(b)-n,"%s +%u%%\n",e->kind==ELIXIR_REST?t->regeneration:e->kind==ELIXIR_POWER?t->damage:e->kind==ELIXIR_STAMINA?t->health:t->armour,e->power);
+  if(e->kind==ELIXIR_STONE)n+=snprintf(b+n,sizeof(b)-n,"%s -%u%%\n",t->regeneration,e->power);
+  snprintf(b+n,sizeof(b)-n,"%s",t->lasts);
+ }
+ note(elixir_name((unsigned)id),b);
+}
+static void drink(int id){
+ const GameText *t=gt();char b[48];GameStatus s=game_drink(&game,(unsigned)id,(uint32_t)time(NULL));
+ if(s!=GAME_OK){note(elixir_name((unsigned)id),status_text(s));return;}
+ save_game();
+ if(game_elixirs[id].kind!=ELIXIR_HEALTH){elixir_note(id);return;}
+ snprintf(b,sizeof(b),"%s %u / %u",t->health,game.hp,game_max_hp(&game));note(elixir_name((unsigned)id),b);
 }
 static void cloak_note(int id){
  const GameText *t=gt();char b[160];int n=snprintf(b,sizeof(b),"%s 10%%",t->chance);
@@ -923,15 +1014,20 @@ static void choose_menu(void){
  else if(screen==SHOP_LIST){
   if(!pick)show_popup(BUY_QUESTION);
   else if(section_slot[section]==SCROLL_SECTION)scroll_note(item_cursor);
+  else if(section_slot[section]==ELIXIR_SECTION)elixir_note(game_shop_elixirs[item_cursor]);
   else item_note((unsigned)shop_item());
  }else{
-  int id;RowKind kind=inventory_row(inv_cursor,&id);
+  const char *s[3];int id;
+  if(pick==menu_items(s)-1){inv_things=!inv_things;inv_cursor=inv_first=slide=0;return;}
+  RowKind kind=inventory_row(inv_cursor,&id);
   if(kind==ROW_SCROLL)scroll_note(id);
-  else if(pick){if(kind==ROW_CLOAK)cloak_note(id);else item_note((unsigned)id);}
-  else if(kind==ROW_CLOAK){game_wear_cloak(&game,(unsigned)id);save_game();}
+  else if(kind==ROW_ELIXIR){
+   if(pick)elixir_note(id);else{drink(id);list_step(&inv_cursor,&inv_first,inventory_count(),5,0);}
+  }else if(pick){if(kind==ROW_CLOAK)cloak_note(id);else item_note((unsigned)id);}
+  else if(kind==ROW_CLOAK){game_wear_cloak(&game,(unsigned)id);save_game();hero_change(8);}
   else {
    GameStatus s=game_equip(&game,(unsigned)id);
-   if(s==GAME_OK)save_game();else note(item_name((unsigned)id),status_text(s));
+   if(s==GAME_OK){save_game();hero_change((int)id%8);}else note(item_name((unsigned)id),status_text(s));
   }
  }
 }
@@ -939,13 +1035,15 @@ static void open_menu(void){menu_open=true;menu_cursor=0;load_pictures();}
 static void ok(ClickRecognizerRef r,void *c){
  (void)r;(void)c;const GameText *t=gt();GameStatus s;
  if(popup==BUY_QUESTION){
-  s=section_slot[section]==SCROLL_SECTION?game_buy_scroll(&game,(unsigned)item_cursor):game_buy(&game,(unsigned)shop_item());
+  int kind=section_slot[section];unsigned level=kind<8?ELDOR_ITEMS[shop_item()].required_level:0;
+  if(kind==ELIXIR_SECTION){unsigned id=game_shop_elixirs[item_cursor];level=game_elixirs[id].level;s=game_buy_elixir(&game,id);}
+  else s=kind==SCROLL_SECTION?game_buy_scroll(&game,(unsigned)item_cursor):game_buy(&game,(unsigned)shop_item());
   if(s==GAME_OK)save_game();
-  if(s==GAME_LOCKED){char b[96];snprintf(b,sizeof(b),"%s\n%s %u",t->locked,t->level,ELDOR_ITEMS[shop_item()].required_level);note(shop_name(item_cursor),b);}
+  if(s==GAME_LOCKED){char b[96];snprintf(b,sizeof(b),"%s\n%s %u",t->locked,t->level,level);note(shop_name(item_cursor),b);}
   else note(shop_name(item_cursor),s==GAME_OK?t->bought:status_text(s));
   return;
  }
- if(popup==FIGHT_RESULT){end_ticks=0;catch_up();go(BESTIARY);return;}
+ if(popup==FIGHT_RESULT){end_ticks=0;catch_up();spoil_cursor=spoil_first=0;go(current_round.won&&current_round.loots?SPOILS:BESTIARY);return;}
  if(popup){popup=NO_POPUP;load_pictures();refresh();return;}
  if(menu_open){choose_menu();load_pictures();refresh();return;}
  switch(screen){
@@ -953,6 +1051,7 @@ static void ok(ClickRecognizerRef r,void *c){
   if(selected==TEMPLE){game_test_restore(&game);save_game();note(locales[language].buildings[TEMPLE],t->test_healed);}else go(LIST);
   break;
  case SHOP_LIST:case BESTIARY:case MONSTER:open_menu();break;
+ case SPOILS:go(BESTIARY);break;
  case STRIKES:if(game.combo_known>>strike_cursor&1){game.hint=(uint8_t)(strike_cursor+1);save_game();}break;
  case BATTLE:if(!playing&&!end_ticks)take_turn(zone);break;
  case BACKPACK:
@@ -967,7 +1066,7 @@ static void ok(ClickRecognizerRef r,void *c){
    if(selected==SHOP){section=item_cursor=item_first=0;go(SHOP_LIST);}
    else go(selected==BESTIARY_HOUSE?BESTIARY:selected==SCHOOL?STRIKES:BUILDING_INFO);
   }
-  else if(tab==INVENTORY&&inventory_count())open_menu();
+  else if(tab==INVENTORY)open_menu();
   break;
  }
  refresh();
@@ -979,7 +1078,7 @@ static void back(ClickRecognizerRef r,void *c){
  switch(screen){
  case BATTLE:if(!playing&&!end_ticks){pack_cursor=pack_first=0;go(BACKPACK);}break;
  case BACKPACK:go(BATTLE);break;
- case MONSTER:go(BESTIARY);break;
+ case MONSTER:case SPOILS:go(BESTIARY);break;
  case LIST:window_stack_pop(true);return;
  default:go(LIST);break;
  }
@@ -989,7 +1088,7 @@ static void clicks(void *ctx){
  window_long_click_subscribe(BUTTON_ID_UP,HOLD_MS,long_up,NULL);window_long_click_subscribe(BUTTON_ID_DOWN,HOLD_MS,long_down,NULL);
  window_single_click_subscribe(BUTTON_ID_SELECT,ok);window_single_click_subscribe(BUTTON_ID_BACK,back);
 }
-static void minute(struct tm *now,TimeUnits units){(void)now;(void)units;catch_up();refresh();}
+static void minute(struct tm *now,TimeUnits units){(void)now;(void)units;catch_up();if(!playing&&!end_ticks)shown_hp=game.hp;refresh();}
 static void load(Window *w){
  canvas=layer_create(layer_get_bounds(window_get_root_layer(w)));layer_set_update_proc(canvas,draw);layer_add_child(window_get_root_layer(w),canvas);
 }

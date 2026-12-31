@@ -2,6 +2,9 @@
 #ifndef ELDOR_CATALOG_DATA_H
 #define ELDOR_CATALOG_DATA_H
 #include <stdint.h>
+#ifndef SHARED_TABLES
+#define SHARED_TABLES static
+#endif
 /* The watch keeps the names in resources (tools/make_names.py). */
 #ifdef CATALOG_WITHOUT_NAMES
 #define CATALOG_NAME(x) 0
@@ -26,7 +29,11 @@ static const EldorSetData ELDOR_SETS[13] = {
  {"Возмездие", 356000, 643, 183, 23, 25},
  {"Хищник", 427100, 708, 202, 25, 27},
 };
-static const EldorItemData ELDOR_ITEMS[104] = {
+/* One unit keeps the table (SHARED_TABLES empty), another only sees it (extern). */
+#ifdef TABLES_ELSEWHERE
+extern const EldorItemData ELDOR_ITEMS[104];
+#else
+SHARED_TABLES const EldorItemData ELDOR_ITEMS[104] = {
  {CATALOG_NAME("Кожаный шлем"), 1400, 15, 0, 40, 0, 0, 3},
  {CATALOG_NAME("Кожаный нагрудник"), 2000, 10, 0, 50, 0, 1, 2},
  {CATALOG_NAME("Кожаные наплечники"), 1600, 10, 0, 45, 0, 2, 2},
@@ -132,4 +139,5 @@ static const EldorItemData ELDOR_ITEMS[104] = {
  {CATALOG_NAME("Щит Хищник"), 61900, 130, 9, 180, 12, 6, 27},
  {CATALOG_NAME("Топор Хищник"), 64400, 0, 92, 175, 12, 7, 27},
 };
+#endif
 #endif
